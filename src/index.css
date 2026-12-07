@@ -272,3 +272,9 @@ p.text-primary:not([class*="bg-"]),
 :is(h1, h2, h3, h4, h5, h6).text-primary:not([class*="bg-"]) {
   width: fit-content;
 }
+
+/* Keep fitted accent text centred inside centred blocks */
+.text-center p.text-primary:not([class*="bg-"]),
+.text-center :is(h1, h2, h3, h4, h5, h6).text-primary:not([class*="bg-"]) {
+  margin-inline: auto;
+}
