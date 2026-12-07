@@ -1,13 +1,16 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Nav } from "@/components/nav";
-import { Mail, Phone, ExternalLink, Code, Cpu, Activity, Bot, Terminal, Github, Linkedin, X, ImageIcon, Users } from "lucide-react";
+import { Mail, Phone, Download, ExternalLink, Code, Cpu, Activity, Bot, Terminal, Github, Linkedin, X, ImageIcon, Users } from "lucide-react";
 
 // Replace public/profile.jpg with your own photo to change this image.
 const avatarImage = "/profile.jpg";
 
+// Project filter categories, in the same order as the cards in the Projects section
+const projectFilters = ["All", "Computer Architecture", "Chip Design", "Embedded & Software"];
+const projectCategories = [["Computer Architecture"],["Chip Design"],["Computer Architecture"],["Computer Architecture"],["Embedded & Software"],["Computer Architecture","Chip Design"],["Embedded & Software"]];
+
 export function Home() {
-  const [contactOpen, setContactOpen] = useState(false);
   const [sramDetailOpen, setSramDetailOpen] = useState(false);
   const [cacheDetailOpen, setCacheDetailOpen] = useState(false);
   const [pipelineDetailOpen, setPipelineDetailOpen] = useState(false);
@@ -15,83 +18,94 @@ export function Home() {
   const [krittikaReportOpen, setKrittikaReportOpen] = useState(false);
   const [cvOpen, setCvOpen] = useState(false);
   const [robolabsDetailOpen, setRobolabsDetailOpen] = useState(false);
+  const [projectFilter, setProjectFilter] = useState("All");
+  const showProject = (cats: string[]) => projectFilter === "All" || cats.includes(projectFilter);
 
   return (
     <div className="min-h-screen relative circuit-pattern">
       <div className="fixed inset-0 pointer-events-none bg-gradient-to-b from-background/80 via-background to-background z-0"></div>
       
-      <Nav onContactClick={() => setContactOpen(true)} />
+      <Nav />
 
       <main className="relative z-10 container mx-auto px-6 md:px-12 pt-32 pb-24">
         {/* Hero Section */}
-        <section id="home" className="min-h-[85vh] flex flex-col justify-center pb-20">
+        <section id="home" className="min-h-[85vh] flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-12 sm:gap-8 pb-20">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="max-w-4xl"
+            className="max-w-3xl flex-1 min-w-0"
           >
-            <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-6 text-foreground">
-              Suryaa Senthilkumar Shanthi
+            {/* Both lines spread to the wider one's width; last name is 1/3 the height of the first */}
+            <h1 className="inline-block mb-8 text-foreground">
+              <span className="sr-only">Suryaa Senthilkumar Shanthi</span>
+              <span aria-hidden="true" className="flex justify-between text-7xl md:text-8xl lg:text-9xl font-bold leading-none uppercase">
+                {"Suryaa".split("").map((ch, i) => <span key={i}>{ch}</span>)}
+              </span>
+              <span aria-hidden="true" className="flex justify-between mt-2 md:mt-3 text-[24px] md:text-[32px] lg:text-[42px] font-semibold leading-none uppercase text-foreground/70">
+                {"Senthilkumar Shanthi".split("").map((ch, i) =>
+                  ch === " " ? <span key={i} className="w-[0.35em]" /> : <span key={i}>{ch}</span>
+                )}
+              </span>
             </h1>
-            
-            <h2 className="text-2xl md:text-3xl text-muted-foreground font-mono mb-8">
-              <span className="text-primary">{`> `}</span>Robotics Systems Engineer
+
+            <h2 className="font-sans font-light text-3xl md:text-4xl text-foreground/90 mb-3">
+              Robotics Systems Engineer
             </h2>
-            
-            <p className="text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed mb-12">
-              Operating at the intersection of hardware and software. Building real physical systems that move through the world with precision and autonomy.
-            </p>
-            
-            <div className="flex flex-wrap gap-4">
-              <button onClick={() => setContactOpen(true)} className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground hover:bg-primary/90 font-medium transition-colors cursor-pointer rounded-sm">
-                GET IN TOUCH <ChevronRightIcon className="w-4 h-4" />
+            <div className="font-sans w-fit max-w-full mb-8 space-y-1.5">
+              <p className="text-base md:text-lg font-semibold text-foreground/85 text-balance">
+                Sensor Fusion <span className="text-primary">·</span> Autonomous Navigation <span className="text-primary">·</span> Reliable Embedded Systems
+              </p>
+              <p className="w-0 min-w-full text-base md:text-lg font-light italic text-muted-foreground">
+                Building robots that know where they are, get where they're going, and trust their own data.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-3 mb-10">
+              <button onClick={() => setCvOpen(true)} className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-border bg-card/40 text-foreground font-sans font-semibold hover:border-primary/60 hover:text-primary transition-colors cursor-pointer">
+                <Download className="w-4 h-4" /> Resume (PDF)
               </button>
-              <button onClick={() => setCvOpen(true)} className="inline-flex items-center gap-2 px-6 py-3 bg-secondary text-secondary-foreground hover:bg-secondary/80 font-medium transition-colors border border-border cursor-pointer rounded-sm">
-                RESUME
+              <button onClick={() => { const el = document.getElementById("contact"); if (el) window.scrollTo({ top: el.offsetTop - 80, behavior: "smooth" }); }} className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-primary-foreground font-sans font-semibold hover:bg-primary/90 transition-colors cursor-pointer">
+                Get in touch <ChevronRightIcon className="w-4 h-4" />
               </button>
             </div>
+
+            <div className="font-sans text-lg md:text-xl space-y-2">
+              <p className="text-foreground/90">M.S. Electrical and Computer Engineering<span className="font-light text-muted-foreground">, Georgia Tech, USA</span></p>
+              <p className="text-foreground/90">B.Tech. Electronics and Communication Engineering<span className="font-light text-muted-foreground">, SRMIST, India</span></p>
+            </div>
           </motion.div>
+
+          <HeroPhoto />
         </section>
 
         {/* About Section */}
         <section id="about" className="py-24 border-t border-border">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
-            <motion.div 
+          <div>
+            <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.6 }}
-              className="md:col-span-7"
+              className="w-full"
             >
-              <SectionHeader title="ABOUT_ME" />
-              <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-                Robotics Systems Engineer with hands-on experience building autonomous navigation pipelines, multi-sensor fusion systems, and real-time embedded control on edge compute platforms (Jetson Nano, Raspberry Pi).
-              </p>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                Proven track record deploying object detection, PID-based motor control, and A* path planning in dynamic environments. Background spans RTL/FPGA design, embedded firmware, and systems-level hardware-software integration.
-              </p>
-              <p className="text-lg text-muted-foreground leading-relaxed mt-6">
-                Beyond building systems, I enjoy explaining them. I've presented my robotics work to student audiences at UC Berkeley two years running, and previously led 11 regional community teams of 150+ people at an edtech company.
-              </p>
-            </motion.div>
-            
-            <motion.div 
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.6 }}
-              className="md:col-span-5 flex justify-center"
-            >
-              <div className="relative w-64 md:w-80">
-                <img 
-                  src={avatarImage} 
-                  alt="Suryaa Senthilkumar Shanthi" 
-                  className="relative z-10 w-full h-auto block rounded-sm border border-border bg-card"
-                />
-                <div className="absolute inset-0 border border-primary/30 rounded-sm transform translate-x-4 translate-y-4 pointer-events-none"></div>
-                <div className="absolute inset-0 border border-primary/10 rounded-sm transform -translate-x-4 -translate-y-4 pointer-events-none"></div>
-                <div className="absolute inset-0 bg-primary/20 mix-blend-overlay z-20 pointer-events-none rounded-sm"></div>
+              <SectionHeader eyebrow="ABOUT" title="I AM" />
+              <div className="space-y-6 text-lg text-muted-foreground leading-relaxed">
+                <p>
+                  I am a robotics engineer building robots that can work out where they are, plan a path and move through the real world on their own.
+                </p>
+                <p>
+                  Day to day, I build autonomous navigation systems from the ground up. That includes EKF-based sensor fusion that combines IMU, wheel odometry and navigation sensors to estimate the robot's pose, A* path planning with collision avoidance, and Pure Pursuit control for smooth motion. I also work on the layer that connects these pieces. I run real-time vision on edge hardware like the Raspberry Pi and Jetson Nano, send that data to embedded controllers over custom serial protocols and keep everything in sync under tight timing constraints. Right now I'm exploring SLAM-based localization and moving our navigation stack to ROS 2.
+                </p>
+                <p>
+                  My path into robotics started with silicon. I earned my M.S. in Electrical and Computer Engineering from Georgia Tech, where I focused on computer architecture, embedded systems and VLSI. Before that, I did my B.Tech in Electronics and Communication Engineering at SRM in Chennai. I've designed RTL and I2C state machines in SystemVerilog, prototyped on FPGAs, built cache and out-of-order pipeline simulators, and deployed neural networks on AR hardware. That background shapes how I approach robotics: I like knowing what's happening at every layer, from the transistor to the trajectory.
+                </p>
+                <p>
+                  Outside of robots, I've also published research at IEEE ICCCT 2025 on ultrasound image analysis of the carotid artery, an early step toward detecting stroke risk.
+                </p>
+                <p>
+                  I'm always happy to talk about autonomy, embedded systems or interesting hardware problems, so feel free to reach out.
+                </p>
               </div>
             </motion.div>
           </div>
@@ -99,7 +113,7 @@ export function Home() {
 
         {/* Experience Section */}
         <section id="experience" className="py-24 border-t border-border">
-          <SectionHeader title="WORK_EXPERIENCE" />
+          <SectionHeader eyebrow="EXPERIENCE" title="WHERE I'VE WORKED" />
           <div className="mt-12 space-y-12">
             <CompanyGroup
               company="Robolabs, LLC"
@@ -120,12 +134,13 @@ export function Home() {
               ]}
             />
           </div>
-        </section>
 
-        {/* Internships Section */}
-        <section id="internships" className="py-24 border-t border-border">
-          <SectionHeader title="INTERNSHIPS" />
-          <div className="mt-12 space-y-12">
+          {/* Internships, part of Experience */}
+          <div id="internships" className="flex items-center gap-4 mt-20 mb-8">
+            <h3 className="text-lg md:text-xl font-bold font-mono tracking-tight text-foreground/80">INTERNSHIPS</h3>
+            <div className="h-px bg-border flex-grow"></div>
+          </div>
+          <div className="space-y-12">
             <CompanyGroup
               company="Biio.ai"
               location="San Francisco, CA"
@@ -186,7 +201,7 @@ export function Home() {
             />
 
             {/* Business & marketing internship */}
-            <p className="text-xs font-mono text-muted-foreground tracking-wider pt-4">{"// BUSINESS_&_MARKETING"}</p>
+            <p className="text-xs font-mono text-muted-foreground tracking-wider pt-4">{"// BUSINESS & MARKETING"}</p>
             <CompanyGroup
               company="iSchoolConnect"
               location="Mumbai, India (Remote)"
@@ -220,7 +235,7 @@ export function Home() {
 
         {/* Talks & Outreach Section */}
         <section id="talks" className="py-24 border-t border-border">
-          <SectionHeader title="TALKS_&_OUTREACH" />
+          <SectionHeader eyebrow="TALKS" title="WHERE I'VE SPOKEN" />
           <div className="mt-12 space-y-12">
             <CompanyGroup
               company="Robolabs Summer Academy"
@@ -255,7 +270,7 @@ export function Home() {
 
         {/* Education Section */}
         <section id="education" className="py-24 border-t border-border">
-          <SectionHeader title="EDUCATION" />
+          <SectionHeader eyebrow="EDUCATION" title="WHERE I STUDIED" />
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
             <EducationCard 
@@ -282,10 +297,27 @@ export function Home() {
 
         {/* Projects Section */}
         <section id="projects" className="py-24 border-t border-border">
-          <SectionHeader title="PROJECTS_&_SCHEMATICS" />
+          <SectionHeader eyebrow="PROJECTS" title="WHAT I'VE BUILT" />
 
           <div className="mt-12">
+              <div className="flex flex-wrap gap-2 mb-6" role="group" aria-label="Filter projects">
+                {projectFilters.map((name) => {
+                  const active = projectFilter === name;
+                  const count = name === "All" ? projectCategories.length : projectCategories.filter((c) => c.includes(name)).length;
+                  return (
+                    <button
+                      key={name}
+                      onClick={() => setProjectFilter(name)}
+                      aria-pressed={active}
+                      className={`px-4 py-1.5 rounded-full border font-mono text-xs tracking-wider transition-colors cursor-pointer ${active ? "bg-primary accent-solid text-primary-foreground border-transparent" : "border-border text-muted-foreground hover:text-foreground hover:border-primary/50"}`}
+                    >
+                      {name.toUpperCase()} <span className="opacity-60 ml-1">{count}</span>
+                    </button>
+                  );
+                })}
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {showProject(["Computer Architecture"]) && (
                 <GridProjectCard
                   title="Simulator Enhancements for Krittika"
                   subtitle="Georgia Tech"
@@ -295,6 +327,8 @@ export function Home() {
                   tags={["RISC-V", "GNU Toolchain", "C", "SIMD Profiling", "Deep Learning Accelerators"]}
                   onReadMore={() => setKrittikaReportOpen(true)}
                 />
+                )}
+                {showProject(["Chip Design"]) && (
                 <GridProjectCard
                   title="16×4 SRAM Array design"
                   subtitle="Georgia Tech"
@@ -305,6 +339,8 @@ export function Home() {
                   githubUrl="https://github.com/suryaa2902/512-bit-SRAM"
                   onReadMore={() => setSramDetailOpen(true)}
                 />
+                )}
+                {showProject(["Computer Architecture"]) && (
                 <GridProjectCard
                   title="Multi-core Cache Partitioning"
                   subtitle="Georgia Tech"
@@ -315,6 +351,8 @@ export function Home() {
                   githubUrl="https://github.com/suryaa2902/Cache-Partitioning-for-Multi-Level-System"
                   onReadMore={() => setCacheDetailOpen(true)}
                 />
+                )}
+                {showProject(["Computer Architecture"]) && (
                 <GridProjectCard
                   title="Superscalar Out-of-Order Pipeline"
                   subtitle="Georgia Tech"
@@ -325,6 +363,8 @@ export function Home() {
                   githubUrl="https://github.com/suryaa2902/Out-of-Order-Pipeline-with-In-Order-Commit"
                   onReadMore={() => setOooDetailOpen(true)}
                 />
+                )}
+                {showProject(["Embedded & Software"]) && (
                 <GridProjectCard
                   title="I2C Driver for ENS160 Sensor"
                   subtitle="Georgia Tech"
@@ -334,6 +374,8 @@ export function Home() {
                   tags={["C++", "I2C", "Embedded Systems"]}
                   githubUrl="https://github.com/suryaa2902/Cpp-Driver-for-ENS160"
                 />
+                )}
+                {showProject(["Computer Architecture","Chip Design"]) && (
                 <GridProjectCard
                   title="Superscalar Pipeline Branch Prediction"
                   subtitle="Georgia Tech"
@@ -345,6 +387,8 @@ export function Home() {
                   githubUrl2="https://github.com/suryaa2902/Superscalar-Pipeline-in-Verilog"
                   onReadMore={() => setPipelineDetailOpen(true)}
                 />
+                )}
+                {showProject(["Embedded & Software"]) && (
                 <GridProjectCard
                   title="Pacman"
                   subtitle="Georgia Tech"
@@ -354,12 +398,13 @@ export function Home() {
                   tags={["C++", "Game Development", "SFML"]}
                   githubUrl="https://github.com/suryaa2902/Pacman"
                 />
+                )}
               </div>
           </div>
         </section>
 
         <section id="skills" className="py-24 border-t border-border">
-          <SectionHeader title="SYSTEM_CAPABILITIES" />
+          <SectionHeader eyebrow="SKILLS" title="WHAT I WORK WITH" />
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
             <SkillCategory 
@@ -393,7 +438,7 @@ export function Home() {
 
         {/* Publications Section */}
         <section id="publications" className="py-24 border-t border-border">
-          <SectionHeader title="PUBLICATIONS" />
+          <SectionHeader eyebrow="PUBLICATIONS" title="WHAT I'VE PUBLISHED" />
           
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
@@ -407,25 +452,67 @@ export function Home() {
               <span className="text-foreground">Authors:</span> S S Suryaa, Srinivas Raman S, Ajay Prakash K, Dr. S. Latha, Dr. P. Muthu
             </p>
             <p className="text-sm text-foreground/80 leading-relaxed mb-6">
-              <span className="text-[10px] font-mono text-primary tracking-wider mr-2">IN PLAIN TERMS</span>
+              <span className="text-[10px] font-mono text-primary accent-solid tracking-wider mr-2">IN PLAIN TERMS</span>
               Uses image-processing techniques to pick out the artery wall in ultrasound scans of the neck, the first step toward measuring its thickness, an early warning sign of stroke risk.
             </p>
             <a 
               href="https://ieeexplore.ieee.org/document/11019420" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-primary hover:text-primary/80 transition-colors font-mono text-sm"
+              className="inline-flex items-center gap-2 font-mono text-sm font-semibold bg-primary accent-solid text-primary-foreground hover:bg-primary/85 transition-colors rounded-sm px-4 py-2"
             >
-              <ExternalLink className="w-4 h-4" /> VIEW_DOCUMENT
+              <ExternalLink className="w-4 h-4" /> VIEW DOCUMENT
             </a>
           </motion.div>
+        </section>
+
+        {/* Contact Section */}
+        <section id="contact" className="py-24 border-t border-border text-center">
+          <p className="font-mono text-sm tracking-[0.25em] text-primary accent-solid mx-auto mb-5">CONTACT</p>
+          <h2 className="text-5xl md:text-7xl font-bold text-foreground mb-6">Let's connect.</h2>
+          <p className="font-sans text-lg md:text-xl text-muted-foreground mb-6">
+            Got a question, an opportunity, or just want to say hello? Drop a message.
+          </p>
+          <div className="flex flex-wrap justify-center gap-x-8 gap-y-3 font-sans text-foreground/90 mb-12">
+            <a href="tel:+14708833236" className="inline-flex items-center gap-2 hover:text-primary transition-colors">
+              <Phone className="w-5 h-5" /> +1 470 883 3236
+            </a>
+            <a href="mailto:suryaa29ss@gmail.com" className="inline-flex items-center gap-2 hover:text-primary transition-colors">
+              <Mail className="w-5 h-5" /> suryaa29ss@gmail.com
+            </a>
+          </div>
+          <div className="max-w-2xl mx-auto text-left bg-card border border-border rounded-sm p-6">
+            <ContactForm />
+          </div>
+
+          <div className="flex items-center justify-center gap-4 mt-12 mb-6">
+            <span className="h-px w-16 md:w-28 bg-border" />
+            <span className="font-sans text-muted-foreground">or reach out directly</span>
+            <span className="h-px w-16 md:w-28 bg-border" />
+          </div>
+          <div className="flex flex-wrap justify-center gap-4">
+            {[
+              { label: "LinkedIn", href: "https://linkedin.com/in/suryaa29ss", icon: Linkedin, external: true },
+              { label: "GitHub", href: "https://github.com/suryaa2902", icon: Github, external: true },
+              { label: "Email", href: "mailto:suryaa29ss@gmail.com", icon: Mail, external: false },
+            ].map(({ label, href, icon: Icon, external }) => (
+              <a
+                key={label}
+                href={href}
+                {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="inline-flex items-center gap-3 px-7 py-3.5 rounded-full border border-border bg-card/40 font-sans font-semibold text-muted-foreground hover:text-foreground hover:border-primary/50 transition-colors"
+              >
+                <Icon className="w-5 h-5" /> {label}
+              </a>
+            ))}
+          </div>
         </section>
 
       </main>
       
       <footer className="border-t border-border bg-card mt-0 relative z-10">
         <div className="container mx-auto px-6 md:px-12 py-12">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 mb-10">
             {/* Brand */}
             <div>
               <img src="/logo.svg" alt="Suryaa Senthilkumar Shanthi logo" className="w-12 h-12 mb-3 opacity-90" />
@@ -438,7 +525,7 @@ export function Home() {
             <div>
               <p className="font-mono text-xs text-muted-foreground tracking-widest mb-4">// NAVIGATE</p>
               <div className="grid grid-cols-2 gap-y-3 gap-x-4">
-                {(["about", "experience", "internships", "talks", "education", "projects", "skills"] as const).map((id) => (
+                {(["about", "experience", "talks", "education", "projects", "skills", "contact"] as const).map((id) => (
                   <button
                     key={id}
                     onClick={() => { const el = document.getElementById(id); if (el) window.scrollTo({ top: el.offsetTop - 80, behavior: "smooth" }); }}
@@ -450,27 +537,6 @@ export function Home() {
               </div>
             </div>
 
-            {/* Connect */}
-            <div>
-              <p className="font-mono text-xs text-muted-foreground tracking-widest mb-4">// CONNECT</p>
-              <div className="space-y-3 mb-5">
-                <a href="mailto:suryaa29ss@gmail.com" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors font-mono">
-                  <Mail className="w-3.5 h-3.5" /> suryaa29ss@gmail.com
-                </a>
-                <a href="https://linkedin.com/in/suryaa29ss" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors font-mono">
-                  <Linkedin className="w-3.5 h-3.5" /> LinkedIn
-                </a>
-                <a href="https://github.com/suryaa2902" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors font-mono">
-                  <Github className="w-3.5 h-3.5" /> GitHub
-                </a>
-              </div>
-              <button
-                onClick={() => setContactOpen(true)}
-                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-4 py-2 font-mono font-bold text-xs hover:bg-primary/90 transition-colors rounded-sm"
-              >
-                GET IN TOUCH <ExternalLink className="w-3 h-3" />
-              </button>
-            </div>
           </div>
 
           <div className="border-t border-border pt-6 flex flex-col md:flex-row items-center justify-between gap-3">
@@ -483,7 +549,6 @@ export function Home() {
 
       <CVModal open={cvOpen} onClose={() => setCvOpen(false)} />
       <RobolabsDetailModal open={robolabsDetailOpen} onClose={() => setRobolabsDetailOpen(false)} />
-      <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
       <OOODetailModal open={oooDetailOpen} onClose={() => setOooDetailOpen(false)} />
       <KrittikaReportModal open={krittikaReportOpen} onClose={() => setKrittikaReportOpen(false)} />
       <SRAMDetailModal open={sramDetailOpen} onClose={() => setSramDetailOpen(false)} />
@@ -493,117 +558,157 @@ export function Home() {
   );
 }
 
-function ContactModal({ open, onClose }: { open: boolean; onClose: () => void }) {
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
-    if (open) {
-      document.addEventListener("keydown", onKey);
-      document.body.style.overflow = "hidden";
-    }
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [open, onClose]);
+// Round profile photo with contact links arranged on an arc around its left side
+const heroLinks = [
+  { label: "Call", href: "tel:+14708833236", icon: Phone, external: false },
+  { label: "Email", href: "mailto:suryaa29ss@gmail.com", icon: Mail, external: false },
+  { label: "LinkedIn", href: "https://linkedin.com/in/suryaa29ss", icon: Linkedin, external: true },
+  { label: "GitHub", href: "https://github.com/suryaa2902", icon: Github, external: true },
+];
+
+function HeroPhoto() {
+  // Angles in degrees around the photo centre (180 = directly left, 90 = straight down)
+  const angles = [184, 160, 136, 112];
+  const iconClass =
+    "flex items-center justify-center rounded-full bg-card/80 border border-border text-muted-foreground hover:text-primary hover:border-primary/60 hover:shadow-[0_0_18px_rgba(250,204,21,0.25)] transition-all backdrop-blur-sm";
 
   return (
-    <AnimatePresence>
-      {open && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center">
-          {/* Left door panel */}
-          <motion.div
-            className="absolute inset-y-0 left-0 w-1/2 bg-background/60 backdrop-blur-xl border-r border-primary/20"
-            initial={{ x: "-100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "-100%" }}
-            transition={{ duration: 0.5, ease: [0.32, 0.72, 0, 1] }}
+    <motion.div
+      initial={{ opacity: 0, scale: 0.95 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 0.8, ease: "easeOut", delay: 0.15 }}
+      className="flex flex-col items-center sm:pl-[7vw] shrink-0"
+    >
+      <div className="relative w-56 h-56 sm:w-[27vw] sm:h-[27vw] sm:max-w-[520px] sm:max-h-[520px] shrink-0">
+        <div className="absolute -inset-1.5 rounded-full bg-[image:var(--brand-gradient-diag)] opacity-80" />
+        <img
+          src={avatarImage}
+          alt="Suryaa Senthilkumar Shanthi"
+          className="relative w-full h-full rounded-full object-cover object-[50%_34%] border-4 border-background"
+        />
+
+        {/* Arc of icons: desktop only */}
+        {heroLinks.map(({ label, href, icon: Icon, external }, i) => {
+          const rad = (angles[i] * Math.PI) / 180;
+          const r = 66.7; // % of the photo's radius, measured from its centre
+          return (
+            <a
+              key={label}
+              href={href}
+              aria-label={label}
+              title={label}
+              {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              className={`${iconClass} absolute hidden sm:flex w-[13%] h-[13%] min-w-10 min-h-10 -translate-x-1/2 -translate-y-1/2`}
+              style={{ left: `${50 + r * Math.cos(rad)}%`, top: `${50 + r * Math.sin(rad)}%` }}
+            >
+              <Icon className="w-[38%] h-[38%] min-w-4 min-h-4" />
+            </a>
+          );
+        })}
+      </div>
+
+      {/* Row of icons under the photo on smaller screens */}
+      <div className="flex gap-4 mt-6 sm:hidden">
+        {heroLinks.map(({ label, href, icon: Icon, external }) => (
+          <a
+            key={label}
+            href={href}
+            aria-label={label}
+            title={label}
+            {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            className={`${iconClass} w-12 h-12`}
           >
-            {/* decorative scan lines */}
-            <div className="absolute inset-0 opacity-[0.04] pointer-events-none"
-              style={{ backgroundImage: "repeating-linear-gradient(0deg, transparent, transparent 2px, hsl(180 100% 45%) 2px, hsl(180 100% 45%) 3px)", backgroundSize: "100% 6px" }}
-            />
-            <div className="absolute right-0 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-primary to-transparent opacity-60" />
-          </motion.div>
+            <Icon className="w-5 h-5" />
+          </a>
+        ))}
+      </div>
+    </motion.div>
+  );
+}
 
-          {/* Right door panel */}
-          <motion.div
-            className="absolute inset-y-0 right-0 w-1/2 bg-background/60 backdrop-blur-xl border-l border-primary/20"
-            initial={{ x: "100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "100%" }}
-            transition={{ duration: 0.5, ease: [0.32, 0.72, 0, 1] }}
-          >
-            <div className="absolute inset-0 opacity-[0.04] pointer-events-none"
-              style={{ backgroundImage: "repeating-linear-gradient(0deg, transparent, transparent 2px, hsl(180 100% 45%) 2px, hsl(180 100% 45%) 3px)", backgroundSize: "100% 6px" }}
-            />
-            <div className="absolute left-0 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-primary to-transparent opacity-60" />
-          </motion.div>
+// Messages are delivered by Web3Forms (free). Put the access key in VITE_WEB3FORMS_KEY;
+// without it the form falls back to opening the visitor's email app with the message filled in.
+const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY as string | undefined;
 
-          {/* Backdrop click-to-close */}
-          <div className="absolute inset-0 z-[1]" onClick={onClose} />
+function ContactForm({ compact = false }: { compact?: boolean }) {
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const inputClass = "w-full bg-background border border-border px-3 py-2 focus:outline-none focus:border-primary transition-colors text-sm rounded-sm";
+  const labelClass = "text-xs font-mono text-muted-foreground";
 
-          {/* Contact content */}
-          <motion.div
-            className="relative z-[2] w-full max-w-2xl mx-6 bg-card/80 backdrop-blur-2xl border border-primary/30 rounded-sm shadow-2xl overflow-hidden"
-            initial={{ opacity: 0, scale: 0.92, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.92, y: 20 }}
-            transition={{ delay: 0.35, duration: 0.4, ease: "easeOut" }}
-          >
-            {/* Glowing top edge */}
-            <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary to-transparent" />
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    if (data.get("botcheck")) return; // hidden field only bots fill in
+    const name = String(data.get("name") || "");
+    const email = String(data.get("email") || "");
+    const message = String(data.get("message") || "");
 
-            {/* Header bar */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-border">
-              <div className="flex items-center gap-3">
-                <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                <span className="font-mono text-xs text-primary tracking-widest">ESTABLISH_CONNECTION</span>
-              </div>
-              <button
-                onClick={onClose}
-                className="p-1.5 rounded-sm hover:bg-primary/10 text-muted-foreground hover:text-foreground transition-colors"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
+    if (!WEB3FORMS_KEY) {
+      const body = encodeURIComponent(message + "\n\n" + name + " (" + email + ")");
+      window.location.href = "mailto:suryaa29ss@gmail.com?subject=" + encodeURIComponent("Portfolio message from " + name) + "&body=" + body;
+      return;
+    }
 
-            <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-8">
-              {/* Links */}
-              <div>
-                <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
-                  Currently open for new opportunities. Whether you have a question or just want to say hi, I'll do my best to get back to you.
-                </p>
-                <div className="space-y-4">
-                  <ContactLink icon={<Mail className="w-4 h-4" />} href="mailto:suryaa29ss@gmail.com" label="suryaa29ss@gmail.com" />
-                  <ContactLink icon={<Phone className="w-4 h-4" />} href="tel:+14708833236" label="+1 470 883 3236" />
-                  <ContactLink icon={<Linkedin className="w-4 h-4" />} href="https://linkedin.com/in/suryaa29ss" label="linkedin.com/in/suryaa29ss" external />
-                  <ContactLink icon={<Github className="w-4 h-4" />} href="https://github.com/suryaa2902" label="github.com/suryaa2902" external />
-                </div>
-              </div>
+    setStatus("sending");
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: "Portfolio message from " + name,
+          from_name: "Portfolio contact form",
+          name, email, message,
+        }),
+      });
+      const json = await res.json();
+      if (!json.success) throw new Error(json.message);
+      setStatus("sent");
+      form.reset();
+    } catch {
+      setStatus("error");
+    }
+  };
 
-              {/* Form */}
-              <form className="space-y-3" onSubmit={(e) => e.preventDefault()}>
-                <div className="space-y-1">
-                  <label className="text-xs font-mono text-muted-foreground">ID_STRING</label>
-                  <input type="text" className="w-full bg-background border border-border px-3 py-2 focus:outline-none focus:border-primary transition-colors font-mono text-sm rounded-sm" placeholder="Your Name" />
-                </div>
-                <div className="space-y-1">
-                  <label className="text-xs font-mono text-muted-foreground">CONTACT_VECTOR</label>
-                  <input type="email" className="w-full bg-background border border-border px-3 py-2 focus:outline-none focus:border-primary transition-colors font-mono text-sm rounded-sm" placeholder="Email Address" />
-                </div>
-                <div className="space-y-1">
-                  <label className="text-xs font-mono text-muted-foreground">PAYLOAD</label>
-                  <textarea rows={3} className="w-full bg-background border border-border px-3 py-2 focus:outline-none focus:border-primary transition-colors font-mono text-sm resize-none rounded-sm" placeholder="Message content..." />
-                </div>
-                <button className="w-full bg-primary text-primary-foreground py-2.5 font-mono font-bold hover:bg-primary/90 transition-colors text-sm rounded-sm">
-                  TRANSMIT
-                </button>
-              </form>
-            </div>
-          </motion.div>
+  if (status === "sent") {
+    return (
+      <div className="h-full flex flex-col items-center justify-center text-center py-10">
+        <p className="text-lg text-foreground font-semibold mb-2">Message sent. Thank you!</p>
+        <p className="text-sm text-muted-foreground mb-6">I'll get back to you soon.</p>
+        <button onClick={() => setStatus("idle")} className="text-xs font-mono text-primary accent-solid border border-primary/30 hover:border-primary/60 px-3 py-1.5 rounded-sm">SEND ANOTHER</button>
+      </div>
+    );
+  }
+
+  return (
+    <form className="space-y-3" onSubmit={onSubmit}>
+      <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
+      <div className={compact ? "space-y-3" : "grid grid-cols-1 sm:grid-cols-2 gap-3"}>
+        <div className="space-y-1">
+          <label htmlFor={compact ? "cm-name" : "cs-name"} className={labelClass}>NAME</label>
+          <input id={compact ? "cm-name" : "cs-name"} name="name" type="text" required autoComplete="name" className={inputClass} placeholder="Your name" />
         </div>
+        <div className="space-y-1">
+          <label htmlFor={compact ? "cm-email" : "cs-email"} className={labelClass}>EMAIL</label>
+          <input id={compact ? "cm-email" : "cs-email"} name="email" type="email" required autoComplete="email" className={inputClass} placeholder="you@company.com" />
+        </div>
+      </div>
+      <div className="space-y-1">
+        <label htmlFor={compact ? "cm-message" : "cs-message"} className={labelClass}>MESSAGE</label>
+        <textarea id={compact ? "cm-message" : "cs-message"} name="message" required rows={compact ? 3 : 6} className={inputClass + " resize-none"} placeholder="What would you like to talk about?" />
+      </div>
+      {status === "error" && (
+        <p className="text-sm text-red-400">Something went wrong. Please email me directly at suryaa29ss@gmail.com.</p>
       )}
-    </AnimatePresence>
+      <button
+        type="submit"
+        disabled={status === "sending"}
+        className="w-full bg-primary text-primary-foreground py-2.5 font-mono font-bold hover:bg-primary/90 transition-colors text-sm rounded-sm disabled:opacity-60 cursor-pointer"
+      >
+        {status === "sending" ? "SENDING..." : "SEND MESSAGE"}
+      </button>
+    </form>
   );
 }
 
@@ -626,14 +731,17 @@ function ChevronRightIcon(props: any) {
   );
 }
 
-function SectionHeader({ title }: { title: string }) {
+function SectionHeader({ title, eyebrow }: { title: string; eyebrow?: string }) {
   return (
+    <>
+    {eyebrow && <p className="font-mono text-sm tracking-[0.25em] text-primary accent-solid mb-3">{eyebrow}</p>}
     <div className="flex items-center gap-4 mb-8">
       <h2 className="text-2xl md:text-3xl font-bold font-mono tracking-tight text-foreground">
-        <span className="text-primary mr-2">{"//"}</span>{title}
+        <span className="text-primary mr-2">{"//"}</span>{title.replace(/_/g, " ")}
       </h2>
       <div className="h-px bg-border flex-grow"></div>
     </div>
+    </>
   );
 }
 
@@ -655,7 +763,7 @@ function CompanyGroup({ company, location, roles, onReadMore }: { company: strin
       className="relative pl-6 border-l-2 border-border hover:border-primary transition-colors duration-300"
     >
       {/* Company dot */}
-      <div className="absolute -left-[7px] top-1 w-3 h-3 rounded-full bg-primary border-2 border-background"></div>
+      <div className="absolute -left-[7px] top-1 w-3 h-3 rounded-full bg-primary accent-solid border-2 border-background"></div>
 
       {/* Company header */}
       <div className="mb-6">
@@ -670,12 +778,12 @@ function CompanyGroup({ company, location, roles, onReadMore }: { company: strin
             <div className="absolute -left-[5px] top-[6px] w-2 h-2 rounded-full bg-muted-foreground border border-background"></div>
             <div className="mb-3">
               <p className="text-base font-semibold text-foreground">{role.title}</p>
-              <p className="text-xs font-mono text-primary mt-0.5">{role.date}</p>
+              <p className="text-xs font-mono text-primary accent-solid mt-0.5">{role.date}</p>
             </div>
             <ul className="space-y-2 mb-4">
               {role.bullets.map((bullet, j) => (
                 <li key={j} className="text-sm text-muted-foreground flex gap-2">
-                  <span className="text-primary mt-1 shrink-0">›</span>
+                  <span className="text-primary accent-solid mt-1 shrink-0">›</span>
                   <span>{bullet}</span>
                 </li>
               ))}
@@ -710,9 +818,9 @@ function CompanyGroup({ company, location, roles, onReadMore }: { company: strin
       {onReadMore && (
         <button
           onClick={onReadMore}
-          className="mt-6 inline-flex items-center gap-1.5 text-xs font-mono text-primary hover:text-primary/80 transition-colors border border-primary/30 hover:border-primary/60 px-3 py-1.5 rounded-sm"
+          className="mt-6 inline-flex items-center gap-1.5 text-xs font-mono text-primary accent-solid hover:text-primary/80 transition-colors border border-primary/30 hover:border-primary/60 px-3 py-1.5 rounded-sm"
         >
-          READ_MORE <span className="text-primary/60">→</span>
+          READ MORE <span className="text-primary/60">→</span>
         </button>
       )}
     </motion.div>
@@ -735,7 +843,7 @@ function EducationCard({ school, degree, date, location, gpa, courses, logo }: a
           </div>
         )}
       </div>
-      <p className="text-primary font-mono text-sm mb-4">{degree}</p>
+      <p className="text-primary accent-solid font-mono text-sm mb-4">{degree}</p>
       
       <div className="flex flex-col gap-1 text-sm font-mono text-muted-foreground mb-6">
         <span>{date} | {location}</span>
@@ -743,7 +851,7 @@ function EducationCard({ school, degree, date, location, gpa, courses, logo }: a
       </div>
       
       <div>
-        <p className="text-xs font-mono text-muted-foreground mb-2 border-b border-border pb-1">RELEVANT_COURSEWORK</p>
+        <p className="text-xs font-mono text-muted-foreground mb-2 border-b border-border pb-1">RELEVANT COURSEWORK</p>
         <p className="text-sm text-muted-foreground leading-relaxed">{courses}</p>
       </div>
     </motion.div>
@@ -792,14 +900,14 @@ function GridProjectCard({ title, subtitle, date, description, plain, tags, gith
             <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-primary/20 text-primary border border-primary/30 shrink-0">IN PROGRESS</span>
           )}
         </div>
-        <span className="text-xs font-mono text-primary shrink-0">{date}</span>
+        <span className="text-xs font-mono text-primary accent-solid shrink-0">{date}</span>
       </div>
       <p className="text-xs text-muted-foreground font-mono mb-2">{subtitle}</p>
       <div className="flex-1">
         <p className="text-sm text-muted-foreground leading-relaxed">{description}</p>
         {plain && (
           <p className="text-sm text-foreground/80 leading-relaxed mt-3">
-            <span className="text-[10px] font-mono text-primary tracking-wider mr-2">IN PLAIN TERMS</span>
+            <span className="text-[10px] font-mono text-primary accent-solid tracking-wider mr-2">IN PLAIN TERMS</span>
             {plain}
           </p>
         )}
@@ -814,14 +922,14 @@ function GridProjectCard({ title, subtitle, date, description, plain, tags, gith
           {onReadMore && (
             <button
               onClick={onReadMore}
-              className="inline-flex items-center gap-1 text-xs font-mono text-primary hover:text-primary/80 transition-colors border border-primary/30 hover:border-primary/60 px-2 py-0.5 rounded-sm"
+              className="inline-flex items-center gap-1 text-xs font-mono text-primary accent-solid hover:text-primary/80 transition-colors border border-primary/30 hover:border-primary/60 px-2 py-0.5 rounded-sm"
             >
-              READ_MORE →
+              READ MORE →
             </button>
           )}
           {githubUrl && !githubUrl2 && (
             <a href={githubUrl} target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-xs font-mono text-muted-foreground hover:text-primary transition-colors">
+              className="inline-flex items-center gap-1 text-xs font-mono font-semibold bg-primary accent-solid text-primary-foreground hover:bg-primary/85 transition-colors rounded-sm px-2 py-0.5">
               <Github className="w-3 h-3" />
               SOURCE
             </a>
@@ -829,12 +937,11 @@ function GridProjectCard({ title, subtitle, date, description, plain, tags, gith
           {githubUrl && githubUrl2 && (
             <div className="flex items-center gap-2">
               <a href={githubUrl} target="_blank" rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-mono text-muted-foreground hover:text-primary transition-colors">
+                className="inline-flex items-center gap-1 text-xs font-mono font-semibold bg-primary accent-solid text-primary-foreground hover:bg-primary/85 transition-colors rounded-sm px-2 py-0.5">
                 <Github className="w-3 h-3" />C++
               </a>
-              <span className="text-border text-xs">|</span>
               <a href={githubUrl2} target="_blank" rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-mono text-muted-foreground hover:text-primary transition-colors">
+                className="inline-flex items-center gap-1 text-xs font-mono font-semibold bg-primary accent-solid text-primary-foreground hover:bg-primary/85 transition-colors rounded-sm px-2 py-0.5">
                 <Github className="w-3 h-3" />VERILOG
               </a>
             </div>
@@ -867,7 +974,7 @@ function ProjectCard({ title, subtitle, date, description, tags, githubUrl, gith
               <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-primary/20 text-primary border border-primary/30">IN PROGRESS</span>
             )}
           </div>
-          <span className="text-xs font-mono text-primary shrink-0">{date}</span>
+          <span className="text-xs font-mono text-primary accent-solid shrink-0">{date}</span>
         </div>
         <p className="text-xs text-muted-foreground font-mono mb-3">{subtitle}</p>
         <p className="text-sm text-muted-foreground leading-relaxed mb-4">{description}</p>
@@ -881,16 +988,16 @@ function ProjectCard({ title, subtitle, date, description, tags, githubUrl, gith
             {onReadMore && (
               <button
                 onClick={onReadMore}
-                className="inline-flex items-center gap-1.5 text-xs font-mono text-primary hover:text-primary/80 transition-colors shrink-0 border border-primary/30 hover:border-primary/60 px-2 py-1 rounded-sm"
+                className="inline-flex items-center gap-1.5 text-xs font-mono text-primary accent-solid hover:text-primary/80 transition-colors shrink-0 border border-primary/30 hover:border-primary/60 px-2 py-1 rounded-sm"
               >
-                READ_MORE →
+                READ MORE →
               </button>
             )}
             {githubUrl && !githubUrl2 && (
               <a href={githubUrl} target="_blank" rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground hover:text-primary transition-colors shrink-0">
                 <Github className="w-3.5 h-3.5" />
-                VIEW_SOURCE
+                VIEW SOURCE
               </a>
             )}
             {githubUrl && githubUrl2 && (
@@ -950,8 +1057,8 @@ function RobolabsDetailModal({ open, onClose }: { open: boolean; onClose: () => 
             {/* Header */}
             <div className="shrink-0 flex items-center justify-between px-6 py-4 border-b border-border">
               <div className="flex items-center gap-3">
-                <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                <span className="font-mono text-xs text-primary tracking-widest">ROBOLABS_DETAIL.SYS</span>
+                <span className="w-2 h-2 rounded-full bg-primary accent-solid animate-pulse" />
+                <span className="font-mono text-xs text-primary tracking-widest">ROBOLABS DETAIL</span>
               </div>
               <button onClick={onClose} className="p-1.5 rounded-sm hover:bg-primary/10 text-muted-foreground hover:text-foreground transition-colors">
                 <X className="w-4 h-4" />
@@ -971,7 +1078,7 @@ function RobolabsDetailModal({ open, onClose }: { open: boolean; onClose: () => 
               {/* Title */}
               <div>
                 <h2 className="text-xl font-bold text-foreground mb-1">Robotics Systems Engineer</h2>
-                <p className="font-mono text-xs text-primary">Robolabs, LLC · Dublin, CA · May 2025–Present</p>
+                <p className="font-mono text-xs text-primary accent-solid">Robolabs, LLC · Dublin, CA · May 2025–Present</p>
               </div>
 
               {/* Metrics grid */}
@@ -987,7 +1094,7 @@ function RobolabsDetailModal({ open, onClose }: { open: boolean; onClose: () => 
 
               {/* Architecture diagram */}
               <div className="bg-background border border-border rounded-sm p-4">
-                <p className="text-[10px] font-mono text-muted-foreground mb-3">// SYSTEM_ARCHITECTURE</p>
+                <p className="text-[10px] font-mono text-muted-foreground mb-3">// SYSTEM ARCHITECTURE</p>
                 <div className="font-mono text-xs text-muted-foreground space-y-1">
                   <p className="text-center text-muted-foreground/50 mb-2">Serial (CRC32)</p>
                   <div className="flex items-start justify-center gap-6">
@@ -1020,14 +1127,14 @@ function RobolabsDetailModal({ open, onClose }: { open: boolean; onClose: () => 
                 },
               ].map(({ title, body }) => (
                 <div key={title}>
-                  <p className="text-xs font-mono text-primary mb-2">// {title.toUpperCase().replace(/ /g, "_")}</p>
+                  <p className="text-xs font-mono text-primary mb-2">// {title.toUpperCase()}</p>
                   <p className="text-sm text-muted-foreground leading-relaxed">{body}</p>
                 </div>
               ))}
 
               {/* Navigation Stack: A* and Pure Pursuit */}
               <div>
-                <p className="text-xs font-mono text-primary mb-2">// NAVIGATION_STACK</p>
+                <p className="text-xs font-mono text-primary mb-2">// NAVIGATION STACK</p>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-4">
                   Think of the robot as a person trying to walk across a busy room to grab something on the other side. There are tables, chairs, and walls in the way. Before they even take a single step, they need to figure out a route. That's what A* does. And once they have that route, they need to actually walk it smoothly without bumping into anything. That's what Pure Pursuit does. One plans, the other drives.
                 </p>
@@ -1084,7 +1191,7 @@ function RobolabsDetailModal({ open, onClose }: { open: boolean; onClose: () => 
                 },
               ].map(({ title, body }) => (
                 <div key={title}>
-                  <p className="text-xs font-mono text-primary mb-2">// {title.toUpperCase().replace(/ /g, "_")}</p>
+                  <p className="text-xs font-mono text-primary mb-2">// {title.toUpperCase()}</p>
                   <p className="text-sm text-muted-foreground leading-relaxed">{body}</p>
                 </div>
               ))}
@@ -1097,7 +1204,7 @@ function RobolabsDetailModal({ open, onClose }: { open: boolean; onClose: () => 
 
               {/* Pose Estimation and Localization (EKF) */}
               <div>
-                <p className="text-xs font-mono text-primary mb-2">// POSE_ESTIMATION_AND_LOCALIZATION_(EKF)</p>
+                <p className="text-xs font-mono text-primary mb-2">// POSE ESTIMATION AND LOCALIZATION (EKF)</p>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-4">
                   The AMR needs to know where it is at all times. It draws on three sources: wheel encoders for odometry, an IMU for heading, and dual navigation sensors for absolute position. None of them are perfect on their own. Odometry drifts over time, and navigation sensor readings can bounce off nearby walls and report the wrong location. The Extended Kalman Filter is what combines all three into the best possible position estimate at any given moment.
                 </p>
@@ -1162,14 +1269,14 @@ function RobolabsDetailModal({ open, onClose }: { open: boolean; onClose: () => 
                 },
               ].map(({ title, body }) => (
                 <div key={title}>
-                  <p className="text-xs font-mono text-primary mb-2">// {title.toUpperCase().replace(/ /g, "_")}</p>
+                  <p className="text-xs font-mono text-primary mb-2">// {title.toUpperCase()}</p>
                   <p className="text-sm text-muted-foreground leading-relaxed">{body}</p>
                 </div>
               ))}
 
               {/* CRC32 Error Detection */}
               <div>
-                <p className="text-xs font-mono text-primary mb-2">// CRC32_ERROR_DETECTION</p>
+                <p className="text-xs font-mono text-primary mb-2">// CRC32 ERROR DETECTION</p>
 
                 <p className="text-[10px] font-mono text-muted-foreground tracking-widest mb-2">THE PROBLEM</p>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-4">
@@ -1194,7 +1301,7 @@ function RobolabsDetailModal({ open, onClose }: { open: boolean; onClose: () => 
 
               {/* CRC32 diagram */}
               <div className="bg-background border border-border rounded-sm p-4">
-                <p className="text-[10px] font-mono text-muted-foreground mb-3">// HOW_A_PACKET_GETS_CHECKED</p>
+                <p className="text-[10px] font-mono text-muted-foreground mb-3">// HOW A PACKET GETS CHECKED</p>
                 <div className="font-mono text-xs text-muted-foreground space-y-1 text-center">
                   <p>Data: 0xAA, 0x55, 0xCC, 0x33, payload...</p>
                   <p className="text-primary">↓ polynomial division</p>
@@ -1204,7 +1311,7 @@ function RobolabsDetailModal({ open, onClose }: { open: boolean; onClose: () => 
 
               {/* Thread Safety / Mutex Protection */}
               <div>
-                <p className="text-xs font-mono text-primary mb-2">// THREAD_SAFETY_(MUTEX_PROTECTION)</p>
+                <p className="text-xs font-mono text-primary mb-2">// THREAD SAFETY (MUTEX PROTECTION)</p>
 
                 <p className="text-[10px] font-mono text-muted-foreground tracking-widest mb-2">THE PROBLEM</p>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-4">
@@ -1266,14 +1373,14 @@ function CVModal({ open, onClose }: { open: boolean; onClose: () => void }) {
         <div className="fixed inset-0 z-[100] flex justify-end">
           <motion.div
             className="absolute inset-0"
-            style={{ background: "radial-gradient(ellipse at 70% 50%, rgba(0,200,180,0.05) 0%, rgba(0,0,0,0.72) 60%)" }}
+            style={{ background: "radial-gradient(ellipse at 70% 50%, rgba(250,204,21,0.05) 0%, rgba(0,0,0,0.72) 60%)" }}
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             onClick={onClose}
           />
           <motion.div
             className="relative z-10 w-full max-w-3xl h-full flex flex-col overflow-hidden"
             style={{
-              background: "linear-gradient(135deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 50%, rgba(0,200,180,0.03) 100%)",
+              background: "linear-gradient(135deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 50%, rgba(250,204,21,0.03) 100%)",
               backdropFilter: "blur(48px) saturate(180%)",
               borderLeft: "1px solid rgba(255,255,255,0.1)",
               boxShadow: "-24px 0 80px rgba(0,0,0,0.55), inset 1px 0 0 rgba(255,255,255,0.07)",
@@ -1283,15 +1390,15 @@ function CVModal({ open, onClose }: { open: boolean; onClose: () => void }) {
           >
             {/* Ambient orbs */}
             <div className="pointer-events-none absolute inset-0 overflow-hidden z-0">
-              <div className="absolute -top-24 -right-24 w-56 h-56 rounded-full" style={{ background: "radial-gradient(circle, rgba(0,200,180,0.25) 0%, transparent 70%)", filter: "blur(40px)" }} />
+              <div className="absolute -top-24 -right-24 w-56 h-56 rounded-full" style={{ background: "radial-gradient(circle, rgba(250,204,21,0.25) 0%, transparent 70%)", filter: "blur(40px)" }} />
               <div className="absolute bottom-16 -left-16 w-44 h-44 rounded-full" style={{ background: "radial-gradient(circle, rgba(80,100,255,0.2) 0%, transparent 70%)", filter: "blur(32px)" }} />
             </div>
 
             {/* Header */}
             <div className="relative z-10 shrink-0 flex items-center justify-between px-6 py-3.5" style={{ borderBottom: "1px solid rgba(255,255,255,0.07)", background: "rgba(255,255,255,0.02)" }}>
               <div className="flex items-center gap-3">
-                <span className="w-2 h-2 rounded-full animate-pulse" style={{ background: "rgba(0,200,180,1)", boxShadow: "0 0 8px rgba(0,200,180,0.8)" }} />
-                <span className="font-mono text-xs tracking-widest" style={{ background: "linear-gradient(90deg, #00c8b4, #64dcff)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
+                <span className="w-2 h-2 rounded-full animate-pulse" style={{ background: "rgba(250,204,21,1)", boxShadow: "0 0 8px rgba(250,204,21,0.8)" }} />
+                <span className="font-mono text-xs tracking-widest" style={{ background: "var(--brand-gradient)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
                   CURRICULUM VITAE
                 </span>
               </div>
@@ -1300,7 +1407,7 @@ function CVModal({ open, onClose }: { open: boolean; onClose: () => void }) {
                   href="/resume.pdf"
                   download="Suryaa_Senthilkumar_Shanthi_Resume.pdf"
                   className="inline-flex items-center gap-1.5 text-[10px] font-mono px-3 py-1.5 rounded-full transition-all"
-                  style={{ background: "rgba(0,200,180,0.1)", border: "1px solid rgba(0,200,180,0.25)", color: "rgba(0,200,180,0.9)" }}
+                  style={{ background: "rgba(250,204,21,0.1)", border: "1px solid rgba(250,204,21,0.25)", color: "rgba(250,204,21,0.9)" }}
                 >
                   <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3M3 17v3a2 2 0 002 2h14a2 2 0 002-2v-3" /></svg>
                   DOWNLOAD
@@ -1354,7 +1461,7 @@ function KrittikaReportModal({ open, onClose }: { open: boolean; onClose: () => 
           {/* Backdrop */}
           <motion.div
             className="absolute inset-0"
-            style={{ background: "radial-gradient(ellipse at 70% 50%, rgba(0,200,180,0.05) 0%, rgba(0,0,0,0.72) 60%)" }}
+            style={{ background: "radial-gradient(ellipse at 70% 50%, rgba(250,204,21,0.05) 0%, rgba(0,0,0,0.72) 60%)" }}
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             onClick={onClose}
           />
@@ -1363,7 +1470,7 @@ function KrittikaReportModal({ open, onClose }: { open: boolean; onClose: () => 
           <motion.div
             className="relative z-10 w-full max-w-3xl h-full flex flex-col overflow-hidden"
             style={{
-              background: "linear-gradient(135deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 50%, rgba(0,200,180,0.03) 100%)",
+              background: "linear-gradient(135deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 50%, rgba(250,204,21,0.03) 100%)",
               backdropFilter: "blur(48px) saturate(180%)",
               borderLeft: "1px solid rgba(255,255,255,0.1)",
               boxShadow: "-24px 0 80px rgba(0,0,0,0.55), inset 1px 0 0 rgba(255,255,255,0.07)",
@@ -1373,15 +1480,15 @@ function KrittikaReportModal({ open, onClose }: { open: boolean; onClose: () => 
           >
             {/* Ambient orbs */}
             <div className="pointer-events-none absolute inset-0 overflow-hidden z-0">
-              <div className="absolute -top-24 -right-24 w-56 h-56 rounded-full" style={{ background: "radial-gradient(circle, rgba(0,200,180,0.25) 0%, transparent 70%)", filter: "blur(40px)" }} />
+              <div className="absolute -top-24 -right-24 w-56 h-56 rounded-full" style={{ background: "radial-gradient(circle, rgba(250,204,21,0.25) 0%, transparent 70%)", filter: "blur(40px)" }} />
               <div className="absolute bottom-16 -left-16 w-44 h-44 rounded-full" style={{ background: "radial-gradient(circle, rgba(80,100,255,0.2) 0%, transparent 70%)", filter: "blur(32px)" }} />
             </div>
 
             {/* Header */}
             <div className="relative z-10 shrink-0 flex items-center justify-between px-6 py-3.5" style={{ borderBottom: "1px solid rgba(255,255,255,0.07)", background: "rgba(255,255,255,0.02)" }}>
               <div className="flex items-center gap-3">
-                <span className="w-2 h-2 rounded-full animate-pulse" style={{ background: "rgba(0,200,180,1)", boxShadow: "0 0 8px rgba(0,200,180,0.8)" }} />
-                <span className="font-mono text-xs tracking-widest" style={{ background: "linear-gradient(90deg, #00c8b4, #64dcff)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
+                <span className="w-2 h-2 rounded-full animate-pulse" style={{ background: "rgba(250,204,21,1)", boxShadow: "0 0 8px rgba(250,204,21,0.8)" }} />
+                <span className="font-mono text-xs tracking-widest" style={{ background: "var(--brand-gradient)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
                   KRITTIKA · RESEARCH REPORT
                 </span>
               </div>
@@ -1442,8 +1549,8 @@ function OOODetailModal({ open, onClose }: { open: boolean; onClose: () => void 
             {/* Header */}
             <div className="flex items-center justify-between px-6 py-4 border-b border-border shrink-0">
               <div className="flex items-center gap-3">
-                <span className="w-2 h-2 rounded-full bg-primary" />
-                <span className="font-mono text-xs text-primary tracking-widest">PROJECT_DETAIL</span>
+                <span className="w-2 h-2 rounded-full bg-primary accent-solid" />
+                <span className="font-mono text-xs text-primary tracking-widest">PROJECT DETAIL</span>
               </div>
               <button onClick={onClose} className="p-1.5 rounded-sm hover:bg-primary/10 text-muted-foreground hover:text-foreground transition-colors">
                 <X className="w-4 h-4" />
@@ -1574,10 +1681,10 @@ function OOODetailModal({ open, onClose }: { open: boolean; onClose: () => void 
                 <a
                   href="https://github.com/suryaa2902/Out-of-Order-Pipeline-with-In-Order-Commit"
                   target="_blank" rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-mono text-muted-foreground hover:text-primary transition-colors border border-border hover:border-primary/50 px-4 py-2 rounded-sm"
+                  className="inline-flex items-center gap-2 text-sm font-mono font-semibold bg-primary accent-solid text-primary-foreground hover:bg-primary/85 transition-colors rounded-sm px-4 py-2"
                 >
                   <Github className="w-4 h-4" />
-                  VIEW_SOURCE: github.com/suryaa2902/Out-of-Order-Pipeline-with-In-Order-Commit
+                  VIEW SOURCE: github.com/suryaa2902/Out-of-Order-Pipeline-with-In-Order-Commit
                 </a>
               </div>
 
@@ -1629,8 +1736,8 @@ function SRAMDetailModal({ open, onClose }: { open: boolean; onClose: () => void
             {/* Header */}
             <div className="flex items-center justify-between px-6 py-4 border-b border-border shrink-0">
               <div className="flex items-center gap-3">
-                <span className="w-2 h-2 rounded-full bg-primary" />
-                <span className="font-mono text-xs text-primary tracking-widest">PROJECT_DETAIL</span>
+                <span className="w-2 h-2 rounded-full bg-primary accent-solid" />
+                <span className="font-mono text-xs text-primary tracking-widest">PROJECT DETAIL</span>
               </div>
               <button onClick={onClose} className="p-1.5 rounded-sm hover:bg-primary/10 text-muted-foreground hover:text-foreground transition-colors">
                 <X className="w-4 h-4" />
@@ -1746,10 +1853,10 @@ function SRAMDetailModal({ open, onClose }: { open: boolean; onClose: () => void
                   href="https://github.com/suryaa2902/512-bit-SRAM"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-mono text-muted-foreground hover:text-primary transition-colors border border-border hover:border-primary/50 px-4 py-2 rounded-sm"
+                  className="inline-flex items-center gap-2 text-sm font-mono font-semibold bg-primary accent-solid text-primary-foreground hover:bg-primary/85 transition-colors rounded-sm px-4 py-2"
                 >
                   <Github className="w-4 h-4" />
-                  VIEW_SOURCE: github.com/suryaa2902/512-bit-SRAM
+                  VIEW SOURCE: github.com/suryaa2902/512-bit-SRAM
                 </a>
               </div>
 
@@ -1798,8 +1905,8 @@ function CacheDetailModal({ open, onClose }: { open: boolean; onClose: () => voi
             {/* Header */}
             <div className="flex items-center justify-between px-6 py-4 border-b border-border shrink-0">
               <div className="flex items-center gap-3">
-                <span className="w-2 h-2 rounded-full bg-primary" />
-                <span className="font-mono text-xs text-primary tracking-widest">PROJECT_DETAIL</span>
+                <span className="w-2 h-2 rounded-full bg-primary accent-solid" />
+                <span className="font-mono text-xs text-primary tracking-widest">PROJECT DETAIL</span>
               </div>
               <button onClick={onClose} className="p-1.5 rounded-sm hover:bg-primary/10 text-muted-foreground hover:text-foreground transition-colors">
                 <X className="w-4 h-4" />
@@ -1909,10 +2016,10 @@ function CacheDetailModal({ open, onClose }: { open: boolean; onClose: () => voi
                   href="https://github.com/suryaa2902/Cache-Partitioning-for-Multi-Level-System"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-mono text-muted-foreground hover:text-primary transition-colors border border-border hover:border-primary/50 px-4 py-2 rounded-sm"
+                  className="inline-flex items-center gap-2 text-sm font-mono font-semibold bg-primary accent-solid text-primary-foreground hover:bg-primary/85 transition-colors rounded-sm px-4 py-2"
                 >
                   <Github className="w-4 h-4" />
-                  VIEW_SOURCE: github.com/suryaa2902/Cache-Partitioning-for-Multi-Level-System
+                  VIEW SOURCE: github.com/suryaa2902/Cache-Partitioning-for-Multi-Level-System
                 </a>
               </div>
 
@@ -1960,8 +2067,8 @@ function PipelineDetailModal({ open, onClose }: { open: boolean; onClose: () => 
             {/* Header */}
             <div className="flex items-center justify-between px-6 py-4 border-b border-border shrink-0">
               <div className="flex items-center gap-3">
-                <span className="w-2 h-2 rounded-full bg-primary" />
-                <span className="font-mono text-xs text-primary tracking-widest">PROJECT_DETAIL</span>
+                <span className="w-2 h-2 rounded-full bg-primary accent-solid" />
+                <span className="font-mono text-xs text-primary tracking-widest">PROJECT DETAIL</span>
               </div>
               <button onClick={onClose} className="p-1.5 rounded-sm hover:bg-primary/10 text-muted-foreground hover:text-foreground transition-colors">
                 <X className="w-4 h-4" />
@@ -2083,7 +2190,7 @@ function PipelineDetailModal({ open, onClose }: { open: boolean; onClose: () => 
                   href="https://github.com/suryaa2902/5-Stage-Superscalar-Pipeline"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-mono text-muted-foreground hover:text-primary transition-colors border border-border hover:border-primary/50 px-4 py-2 rounded-sm"
+                  className="inline-flex items-center gap-2 text-sm font-mono font-semibold bg-primary accent-solid text-primary-foreground hover:bg-primary/85 transition-colors rounded-sm px-4 py-2"
                 >
                   <Github className="w-4 h-4" />
                   C++ SIMULATOR: github.com/suryaa2902/5-Stage-Superscalar-Pipeline
@@ -2092,7 +2199,7 @@ function PipelineDetailModal({ open, onClose }: { open: boolean; onClose: () => 
                   href="https://github.com/suryaa2902/Superscalar-Pipeline-in-Verilog"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-mono text-muted-foreground hover:text-primary transition-colors border border-border hover:border-primary/50 px-4 py-2 rounded-sm"
+                  className="inline-flex items-center gap-2 text-sm font-mono font-semibold bg-primary accent-solid text-primary-foreground hover:bg-primary/85 transition-colors rounded-sm px-4 py-2"
                 >
                   <Github className="w-4 h-4" />
                   VERILOG RTL: github.com/suryaa2902/Superscalar-Pipeline-in-Verilog
@@ -2107,18 +2214,3 @@ function PipelineDetailModal({ open, onClose }: { open: boolean; onClose: () => 
   );
 }
 
-function ContactLink({ icon, href, label, external }: any) {
-  return (
-    <a 
-      href={href} 
-      target={external ? "_blank" : undefined}
-      rel={external ? "noopener noreferrer" : undefined}
-      className="flex items-center gap-4 text-muted-foreground hover:text-primary transition-colors group"
-    >
-      <div className="p-3 border border-border bg-card group-hover:border-primary/50 transition-colors rounded-sm">
-        {icon}
-      </div>
-      <span className="font-mono text-sm">{label}</span>
-    </a>
-  );
-}

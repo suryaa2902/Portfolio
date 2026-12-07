@@ -8,10 +8,8 @@ export function Nav({ onContactClick }: { onContactClick?: () => void }) {
   const [scrolled, setScrolled] = useState(false);
 
   const navLinks = [
-    { id: "home", label: "// HOME" },
     { id: "about", label: "// ABOUT" },
     { id: "experience", label: "// EXPERIENCE" },
-    { id: "internships", label: "// INTERNSHIPS" },
     { id: "talks", label: "// TALKS" },
     { id: "education", label: "// EDUCATION" },
     { id: "projects", label: "// PROJECTS" },

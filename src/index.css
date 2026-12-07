@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
@@ -75,37 +75,37 @@
   --elevate-2: rgba(255,255,255, .09);
 
   /* Default dark theme */
-  --background: 220 40% 4%;
-  --foreground: 220 15% 90%;
-  --border: 220 30% 12%;
-  --card: 220 40% 6%;
-  --card-foreground: 220 15% 90%;
-  --card-border: 220 30% 14%;
-  --sidebar: 220 40% 6%;
-  --sidebar-foreground: 220 15% 90%;
-  --sidebar-border: 220 30% 12%;
-  --sidebar-primary: 180 100% 45%;
-  --sidebar-primary-foreground: 220 40% 4%;
-  --sidebar-accent: 220 30% 12%;
-  --sidebar-accent-foreground: 180 100% 45%;
-  --sidebar-ring: 180 100% 45%;
-  --popover: 220 40% 6%;
-  --popover-foreground: 220 15% 90%;
-  --popover-border: 220 30% 12%;
-  --primary: 180 100% 45%;
-  --primary-foreground: 220 40% 4%;
-  --secondary: 220 30% 12%;
-  --secondary-foreground: 220 15% 90%;
-  --muted: 220 30% 12%;
-  --muted-foreground: 220 15% 60%;
-  --accent: 180 100% 45%;
-  --accent-foreground: 220 40% 4%;
+  --background: 222 40% 8%;
+  --foreground: 220 15% 92%;
+  --border: 222 24% 18%;
+  --card: 222 34% 11%;
+  --card-foreground: 220 15% 92%;
+  --card-border: 222 24% 20%;
+  --sidebar: 222 34% 11%;
+  --sidebar-foreground: 220 15% 92%;
+  --sidebar-border: 222 24% 18%;
+  --sidebar-primary: 48 96% 53%;
+  --sidebar-primary-foreground: 222 40% 8%;
+  --sidebar-accent: 222 24% 18%;
+  --sidebar-accent-foreground: 48 96% 53%;
+  --sidebar-ring: 48 96% 53%;
+  --popover: 222 34% 11%;
+  --popover-foreground: 220 15% 92%;
+  --popover-border: 222 24% 18%;
+  --primary: 48 96% 53%;
+  --primary-foreground: 222 40% 8%;
+  --secondary: 222 24% 18%;
+  --secondary-foreground: 220 15% 92%;
+  --muted: 222 24% 18%;
+  --muted-foreground: 220 12% 64%;
+  --accent: 48 96% 53%;
+  --accent-foreground: 222 40% 8%;
   --destructive: 0 84% 60%;
   --destructive-foreground: 210 40% 98%;
-  --input: 220 30% 18%;
-  --ring: 180 100% 45%;
+  --input: 222 22% 22%;
+  --ring: 48 96% 53%;
   
-  --chart-1: 180 100% 45%;
+  --chart-1: 48 96% 53%;
   --chart-2: 200 90% 50%;
   --chart-3: 160 80% 40%;
   --chart-4: 280 80% 60%;
@@ -117,14 +117,14 @@
   
   --radius: 0.25rem;
 
-  --shadow-2xs: 0px 2px 0px 0px hsl(180 100% 45% / 0.05);
-  --shadow-xs: 0px 2px 0px 0px hsl(180 100% 45% / 0.05);
-  --shadow-sm: 0px 2px 0px 0px hsl(180 100% 45% / 0.05), 0px 1px 2px -1px hsl(180 100% 45% / 0.05);
-  --shadow: 0px 2px 0px 0px hsl(180 100% 45% / 0.05), 0px 1px 2px -1px hsl(180 100% 45% / 0.05);
-  --shadow-md: 0px 2px 0px 0px hsl(180 100% 45% / 0.05), 0px 2px 4px -1px hsl(180 100% 45% / 0.05);
-  --shadow-lg: 0px 2px 0px 0px hsl(180 100% 45% / 0.05), 0px 4px 6px -1px hsl(180 100% 45% / 0.05);
-  --shadow-xl: 0px 2px 0px 0px hsl(180 100% 45% / 0.05), 0px 8px 10px -1px hsl(180 100% 45% / 0.05);
-  --shadow-2xl: 0px 2px 0px 0px hsl(180 100% 45% / 0.05);
+  --shadow-2xs: 0px 2px 0px 0px hsl(48 96% 53% / 0.05);
+  --shadow-xs: 0px 2px 0px 0px hsl(48 96% 53% / 0.05);
+  --shadow-sm: 0px 2px 0px 0px hsl(48 96% 53% / 0.05), 0px 1px 2px -1px hsl(48 96% 53% / 0.05);
+  --shadow: 0px 2px 0px 0px hsl(48 96% 53% / 0.05), 0px 1px 2px -1px hsl(48 96% 53% / 0.05);
+  --shadow-md: 0px 2px 0px 0px hsl(48 96% 53% / 0.05), 0px 2px 4px -1px hsl(48 96% 53% / 0.05);
+  --shadow-lg: 0px 2px 0px 0px hsl(48 96% 53% / 0.05), 0px 4px 6px -1px hsl(48 96% 53% / 0.05);
+  --shadow-xl: 0px 2px 0px 0px hsl(48 96% 53% / 0.05), 0px 8px 10px -1px hsl(48 96% 53% / 0.05);
+  --shadow-2xl: 0px 2px 0px 0px hsl(48 96% 53% / 0.05);
 
   --sidebar-primary-border: hsl(from hsl(var(--sidebar-primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
   --sidebar-accent-border: hsl(from hsl(var(--sidebar-accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
@@ -137,36 +137,36 @@
 
 .dark {
   /* same as above, default dark mode everywhere */
-  --background: 220 40% 4%;
-  --foreground: 220 15% 90%;
-  --border: 220 30% 12%;
-  --card: 220 40% 6%;
-  --card-foreground: 220 15% 90%;
-  --card-border: 220 30% 14%;
-  --sidebar: 220 40% 6%;
-  --sidebar-foreground: 220 15% 90%;
-  --sidebar-border: 220 30% 12%;
-  --sidebar-primary: 180 100% 45%;
-  --sidebar-primary-foreground: 220 40% 4%;
-  --sidebar-accent: 220 30% 12%;
-  --sidebar-accent-foreground: 180 100% 45%;
-  --sidebar-ring: 180 100% 45%;
-  --popover: 220 40% 6%;
-  --popover-foreground: 220 15% 90%;
-  --popover-border: 220 30% 12%;
-  --primary: 180 100% 45%;
-  --primary-foreground: 220 40% 4%;
-  --secondary: 220 30% 12%;
-  --secondary-foreground: 220 15% 90%;
-  --muted: 220 30% 12%;
-  --muted-foreground: 220 15% 60%;
-  --accent: 180 100% 45%;
-  --accent-foreground: 220 40% 4%;
+  --background: 222 40% 8%;
+  --foreground: 220 15% 92%;
+  --border: 222 24% 18%;
+  --card: 222 34% 11%;
+  --card-foreground: 220 15% 92%;
+  --card-border: 222 24% 20%;
+  --sidebar: 222 34% 11%;
+  --sidebar-foreground: 220 15% 92%;
+  --sidebar-border: 222 24% 18%;
+  --sidebar-primary: 48 96% 53%;
+  --sidebar-primary-foreground: 222 40% 8%;
+  --sidebar-accent: 222 24% 18%;
+  --sidebar-accent-foreground: 48 96% 53%;
+  --sidebar-ring: 48 96% 53%;
+  --popover: 222 34% 11%;
+  --popover-foreground: 220 15% 92%;
+  --popover-border: 222 24% 18%;
+  --primary: 48 96% 53%;
+  --primary-foreground: 222 40% 8%;
+  --secondary: 222 24% 18%;
+  --secondary-foreground: 220 15% 92%;
+  --muted: 222 24% 18%;
+  --muted-foreground: 220 12% 64%;
+  --accent: 48 96% 53%;
+  --accent-foreground: 222 40% 8%;
   --destructive: 0 84% 60%;
   --destructive-foreground: 210 40% 98%;
-  --input: 220 30% 18%;
-  --ring: 180 100% 45%;
-  --chart-1: 180 100% 45%;
+  --input: 222 22% 22%;
+  --ring: 48 96% 53%;
+  --chart-1: 48 96% 53%;
   --chart-2: 200 90% 50%;
   --chart-3: 160 80% 40%;
   --chart-4: 280 80% 60%;
@@ -228,4 +228,47 @@
     color: hsl(var(--muted-foreground));
     pointer-events: none;
   }
+}
+
+/* Brand accent: red-orange to yellow gradient used in place of the flat orange */
+:root {
+  --brand-gradient: linear-gradient(90deg, #F59E0B 0%, #FACC15 55%, #FEF08A 100%);
+  --brand-gradient-diag: linear-gradient(135deg, #F59E0B 0%, #FACC15 50%, #FEF08A 100%);
+}
+
+/* Accent text. Elements that also carry a background tint keep the flat colour,
+   because clipping the background to the text would erase the tint. */
+.text-primary:not([class*="bg-"]):not(svg):not(.accent-solid),
+.hover\:text-primary:not([class*="bg-"]):not(svg):not(.accent-solid):hover,
+.group:hover .group-hover\:text-primary:not([class*="bg-"]):not(svg):not(.accent-solid) {
+  background-image: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Icons can't take a gradient fill, so they stay the solid accent */
+.text-primary:not([class*="bg-"]):not(.accent-solid) svg,
+.hover\:text-primary:not([class*="bg-"]):hover svg,
+.group:hover .group-hover\:text-primary:not([class*="bg-"]) svg,
+svg.text-primary,
+svg.hover\:text-primary:hover,
+.group:hover svg.group-hover\:text-primary {
+  color: hsl(var(--primary));
+  background-image: none;
+}
+
+/* Solid accent buttons and bars */
+.bg-primary:not(.accent-solid),
+.group:hover .group-hover\:bg-primary {
+  background-image: var(--brand-gradient-diag);
+}
+.hover\:bg-primary\/90:hover {
+  filter: brightness(1.08);
+}
+
+/* Size block-level accent text to its words so the whole gradient shows */
+p.text-primary:not([class*="bg-"]),
+:is(h1, h2, h3, h4, h5, h6).text-primary:not([class*="bg-"]) {
+  width: fit-content;
 }

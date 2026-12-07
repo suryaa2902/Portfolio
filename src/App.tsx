@@ -74,21 +74,21 @@ function ScrollControls() {
       aria-label="Back to top"
       className="fixed bottom-8 right-8 z-50 p-3 rounded-full transition-all duration-300"
       style={{
-        background: "rgba(0,200,180,0.12)",
-        border: "1px solid rgba(0,200,180,0.3)",
-        color: "rgba(0,200,180,0.9)",
-        boxShadow: "0 0 16px rgba(0,200,180,0.15)",
+        background: "rgba(250,204,21,0.12)",
+        border: "1px solid rgba(250,204,21,0.3)",
+        color: "rgba(250,204,21,0.9)",
+        boxShadow: "0 0 16px rgba(250,204,21,0.15)",
         opacity: showTop ? 1 : 0,
         transform: showTop ? "translateY(0)" : "translateY(12px)",
         pointerEvents: showTop ? "auto" : "none",
       }}
       onMouseEnter={e => {
-        (e.currentTarget as HTMLButtonElement).style.background = "rgba(0,200,180,0.22)";
-        (e.currentTarget as HTMLButtonElement).style.boxShadow = "0 0 24px rgba(0,200,180,0.3)";
+        (e.currentTarget as HTMLButtonElement).style.background = "rgba(250,204,21,0.22)";
+        (e.currentTarget as HTMLButtonElement).style.boxShadow = "0 0 24px rgba(250,204,21,0.3)";
       }}
       onMouseLeave={e => {
-        (e.currentTarget as HTMLButtonElement).style.background = "rgba(0,200,180,0.12)";
-        (e.currentTarget as HTMLButtonElement).style.boxShadow = "0 0 16px rgba(0,200,180,0.15)";
+        (e.currentTarget as HTMLButtonElement).style.background = "rgba(250,204,21,0.12)";
+        (e.currentTarget as HTMLButtonElement).style.boxShadow = "0 0 16px rgba(250,204,21,0.15)";
       }}
     >
       <ArrowUp className="w-4 h-4" />

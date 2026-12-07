@@ -1,7 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <style>
-    path { stroke: #00A3A3; }
-    @media (prefers-color-scheme: dark) { path { stroke: #00E5E5; } }
-  </style>
-  <path d="M45 17 H27 a8.5 8.5 0 0 0 0 17 H37 a8.5 8.5 0 0 1 0 17 H19" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <defs>
+    <linearGradient id="g" x1="45" y1="17" x2="19" y2="51" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FEF08A"/>
+      <stop offset="0.45" stop-color="#FACC15"/>
+      <stop offset="1" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <path d="M45 17 H27 a8.5 8.5 0 0 0 0 17 H37 a8.5 8.5 0 0 1 0 17 H19" stroke="url(#g)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
