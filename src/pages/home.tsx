@@ -89,7 +89,7 @@ export function Home() {
               transition={{ duration: 0.6 }}
               className="w-full"
             >
-              <SectionHeader eyebrow="ABOUT" title="I AM" />
+              <SectionHeader number="01" eyebrow="ABOUT" title="I AM" />
               <div className="space-y-6 text-lg text-muted-foreground leading-relaxed">
                 <p>
                   I am a robotics engineer building robots that can work out where they are, plan a path and move through the real world on their own.
@@ -113,7 +113,7 @@ export function Home() {
 
         {/* Experience Section */}
         <section id="experience" className="py-24 border-t border-border">
-          <SectionHeader eyebrow="EXPERIENCE" title="WHERE I'VE WORKED" />
+          <SectionHeader number="02" eyebrow="EXPERIENCE" title="WHERE I'VE WORKED" />
           <div className="mt-12 space-y-12">
             <CompanyGroup
               company="Robolabs, LLC"
@@ -235,7 +235,7 @@ export function Home() {
 
         {/* Talks & Outreach Section */}
         <section id="talks" className="py-24 border-t border-border">
-          <SectionHeader eyebrow="TALKS" title="WHERE I'VE SPOKEN" />
+          <SectionHeader number="03" eyebrow="TALKS" title="WHERE I'VE SPOKEN" />
           <div className="mt-12 space-y-12">
             <CompanyGroup
               company="Robolabs Summer Academy"
@@ -270,7 +270,7 @@ export function Home() {
 
         {/* Education Section */}
         <section id="education" className="py-24 border-t border-border">
-          <SectionHeader eyebrow="EDUCATION" title="WHERE I STUDIED" />
+          <SectionHeader number="04" eyebrow="EDUCATION" title="WHERE I STUDIED" />
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
             <EducationCard 
@@ -297,7 +297,7 @@ export function Home() {
 
         {/* Projects Section */}
         <section id="projects" className="py-24 border-t border-border">
-          <SectionHeader eyebrow="PROJECTS" title="WHAT I'VE BUILT" />
+          <SectionHeader number="05" eyebrow="PROJECTS" title="WHAT I'VE BUILT" />
 
           <div className="mt-12">
               <div className="flex flex-wrap gap-2 mb-6" role="group" aria-label="Filter projects">
@@ -326,6 +326,9 @@ export function Home() {
                   plain="Lets hardware designers predict how modern AI models would perform on a custom AI chip before it is built."
                   tags={["RISC-V", "GNU Toolchain", "C", "SIMD Profiling", "Deep Learning Accelerators"]}
                   onReadMore={() => setKrittikaReportOpen(true)}
+                  image="/krittika-activations.webp"
+                  imagePosition="55% 62%"
+                  imageAlt="Plot of the 11 non-linear activation functions added to Krittika, including GELU, Swish, Mish, Sigmoid and tanh, over inputs from -3 to 3"
                 />
                 )}
                 {showProject(["Chip Design"]) && (
@@ -337,6 +340,9 @@ export function Home() {
                   plain="A small block of the fast memory found inside every processor, designed at the transistor level and tuned for low power."
                   tags={["Cadence Virtuoso", "SRAM Memory Design", "Analog Circuit Design", "Verilog", "Xilinx Vivado"]}
                   githubUrl="https://github.com/suryaa2902/512-bit-SRAM"
+                  image="/sram-architecture.webp"
+                  imagePosition="50% 55%"
+                  imageAlt="Cadence Virtuoso top-level schematic of the SRAM: precharge, SRAM array, row decoder, bitline driver, column muxes, sense amplifier, and read and write-enable blocks"
                   onReadMore={() => setSramDetailOpen(true)}
                 />
                 )}
@@ -373,6 +379,8 @@ export function Home() {
                   plain="Software that lets a small computer read an air-quality sensor and show live readings on a screen."
                   tags={["C++", "I2C", "Embedded Systems"]}
                   githubUrl="https://github.com/suryaa2902/Cpp-Driver-for-ENS160"
+                  image="/ens160-project.webp"
+                  imageAlt="Breadboard prototype with the ENS160 air-quality sensor wired to a microcontroller and a round LCD showing AQI, CO2 and TVOC readings"
                 />
                 )}
                 {showProject(["Computer Architecture","Chip Design"]) && (
@@ -397,6 +405,9 @@ export function Home() {
                   plain="A fully playable game built from scratch, showing core programming skills like real-time logic and simple game AI."
                   tags={["C++", "Game Development", "SFML"]}
                   githubUrl="https://github.com/suryaa2902/Pacman"
+                  image="/pacman-project.png"
+                  imagePosition="50% 14%"
+                  imageAlt="Screenshot of the C++ Pacman game: the blue maze with pellets, Pacman and four ghosts, with score and lives at the bottom"
                 />
                 )}
               </div>
@@ -404,7 +415,7 @@ export function Home() {
         </section>
 
         <section id="skills" className="py-24 border-t border-border">
-          <SectionHeader eyebrow="SKILLS" title="WHAT I WORK WITH" />
+          <SectionHeader number="06" eyebrow="SKILLS" title="WHAT I WORK WITH" />
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
             <SkillCategory 
@@ -438,7 +449,7 @@ export function Home() {
 
         {/* Publications Section */}
         <section id="publications" className="py-24 border-t border-border">
-          <SectionHeader eyebrow="PUBLICATIONS" title="WHAT I'VE PUBLISHED" />
+          <SectionHeader number="07" eyebrow="PUBLICATIONS" title="WHAT I'VE PUBLISHED" />
           
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
@@ -731,7 +742,7 @@ function ChevronRightIcon(props: any) {
   );
 }
 
-function SectionHeader({ title, eyebrow }: { title: string; eyebrow?: string }) {
+function SectionHeader({ title, eyebrow, number }: { title: string; eyebrow?: string; number?: string }) {
   return (
     <>
     {eyebrow && <p className="font-mono text-sm tracking-[0.25em] text-primary accent-solid mb-3">{eyebrow}</p>}
@@ -740,6 +751,8 @@ function SectionHeader({ title, eyebrow }: { title: string; eyebrow?: string }) 
         <span className="text-primary mr-2">{"//"}</span>{title.replace(/_/g, " ")}
       </h2>
       <div className="h-px bg-border flex-grow"></div>
+      {/* Zero-height box so the big number never makes the heading row taller */}
+      {number && <span aria-hidden="true" className="h-0 flex items-center font-mono font-bold text-[96px] md:text-[144px] leading-none text-primary/20 tabular-nums pointer-events-none select-none">{number}</span>}
     </div>
     </>
   );
@@ -885,7 +898,7 @@ function SkillCategory({ title, icon, skills, className = "" }: any) {
   );
 }
 
-function GridProjectCard({ title, subtitle, date, description, plain, tags, githubUrl, githubUrl2, inProgress, onReadMore }: any) {
+function GridProjectCard({ title, subtitle, date, description, plain, tags, githubUrl, githubUrl2, inProgress, onReadMore, image, imageAlt, imagePosition }: any) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 16 }}
@@ -893,6 +906,11 @@ function GridProjectCard({ title, subtitle, date, description, plain, tags, gith
       viewport={{ once: true }}
       className={`group flex flex-col border rounded-sm p-5 transition-colors duration-300 min-h-[220px] ${inProgress ? "border-primary/40 bg-primary/5" : "border-border bg-card hover:border-primary/40"}`}
     >
+      {image && (
+        <a href={image} target="_blank" rel="noopener noreferrer" className="block -mx-5 -mt-5 mb-4 overflow-hidden rounded-t-sm border-b border-border" title="Open full photo">
+          <img src={image} alt={imageAlt || title} loading="lazy" style={imagePosition ? { objectPosition: imagePosition } : undefined} className="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+        </a>
+      )}
       <div className="flex items-start justify-between gap-2 flex-wrap mb-1">
         <div className="flex items-center gap-2">
           <h3 className="text-base font-bold text-foreground group-hover:text-primary transition-colors leading-tight">{title}</h3>
