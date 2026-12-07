@@ -50,7 +50,7 @@ export function Home() {
             </h1>
 
             <h2 className="font-sans font-light text-3xl md:text-4xl text-foreground/90 mb-3">
-              Robotics Systems Engineer
+              Robotics Engineer
             </h2>
             <div className="font-sans w-fit max-w-full mb-8 space-y-1.5">
               <p className="text-base md:text-lg font-semibold text-foreground/85 text-balance">
