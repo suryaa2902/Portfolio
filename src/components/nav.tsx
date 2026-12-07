@@ -58,7 +58,7 @@ export function Nav({ onContactClick }: { onContactClick?: () => void }) {
     >
       <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
         <div className="flex items-center gap-5">
-          <img src="/robot-icon.png" alt="Logo" className="w-9 h-9 opacity-80 hover:opacity-100 transition-opacity" />
+          <img src="/logo.svg" alt="Suryaa Senthilkumar Shanthi logo" className="w-9 h-9 opacity-90 hover:opacity-100 transition-opacity" />
           <a href="mailto:suryaa29ss@gmail.com" className="hidden sm:block font-mono text-xs text-muted-foreground hover:text-primary transition-colors">suryaa29ss@gmail.com</a>
         </div>
         

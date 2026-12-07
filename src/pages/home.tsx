@@ -428,7 +428,7 @@ export function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-10">
             {/* Brand */}
             <div>
-              <img src="/robot-icon.png" alt="Logo" className="w-12 h-12 mb-3 opacity-80" />
+              <img src="/logo.svg" alt="Suryaa Senthilkumar Shanthi logo" className="w-12 h-12 mb-3 opacity-90" />
               <p className="text-sm text-muted-foreground leading-relaxed mb-5">
                 Robotics Systems Engineer building autonomous systems that move through the world with precision and purpose.
               </p>

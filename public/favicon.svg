@@ -1,3 +1,7 @@
-<svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="180" height="180" rx="36" fill="#FF3C00"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <style>
+    path { stroke: #00A3A3; }
+    @media (prefers-color-scheme: dark) { path { stroke: #00E5E5; } }
+  </style>
+  <path d="M45 17 H27 a8.5 8.5 0 0 0 0 17 H37 a8.5 8.5 0 0 1 0 17 H19" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
