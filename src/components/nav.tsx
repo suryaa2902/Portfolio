@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { ChevronRight } from "lucide-react";
 
 export function Nav({ onContactClick }: { onContactClick?: () => void }) {
-  const [activeSection, setActiveSection] = useState("home");
+  const [activeSection, setActiveSection] = useState("");
   const [scrolled, setScrolled] = useState(false);
 
   const navLinks = [
@@ -21,18 +21,21 @@ export function Nav({ onContactClick }: { onContactClick?: () => void }) {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
       
+      // Highlight the last section whose top has reached the area just below the nav.
+      // Nothing is highlighted while the landing section is in view.
       const sections = navLinks.map(link => document.getElementById(link.id));
-      const scrollPosition = window.scrollY + 100;
-      
+      let current = "";
       for (let i = sections.length - 1; i >= 0; i--) {
         const section = sections[i];
-        if (section && section.offsetTop <= scrollPosition) {
-          setActiveSection(section.id);
+        if (section && section.getBoundingClientRect().top <= 120) {
+          current = section.id;
           break;
         }
       }
+      setActiveSection(current);
     };
-    
+
+    handleScroll();
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
