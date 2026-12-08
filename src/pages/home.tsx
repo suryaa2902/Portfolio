@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Nav } from "@/components/nav";
-import { Mail, Phone, Download, ExternalLink, Code, Cpu, Activity, Bot, Terminal, Github, Linkedin, X, ImageIcon, Users } from "lucide-react";
+import { Mail, Phone, Download, ExternalLink, Briefcase, Layers, GraduationCap, Code, Cpu, Activity, Bot, Terminal, Github, Linkedin, X, ImageIcon, Users } from "lucide-react";
 
 // Replace public/profile.jpg with your own photo to change this image.
 const avatarImage = "/profile.jpg";
@@ -106,6 +106,24 @@ export function Home() {
                 <p>
                   I'm always happy to talk about autonomy, embedded systems or interesting hardware problems, so feel free to reach out.
                 </p>
+              </div>
+
+              {/* Quick links to the main sections */}
+              <div className="flex flex-wrap gap-4 mt-10">
+                {[
+                  { label: "Experience", id: "experience", icon: Briefcase },
+                  { label: "Education", id: "education", icon: GraduationCap },
+                  { label: "Projects", id: "projects", icon: Layers },
+                  { label: "Skills", id: "skills", icon: Code },
+                ].map(({ label, id, icon: Icon }) => (
+                  <button
+                    key={id}
+                    onClick={() => { const el = document.getElementById(id); if (el) window.scrollTo({ top: el.offsetTop - 80, behavior: "smooth" }); }}
+                    className="inline-flex items-center gap-3 px-7 py-3.5 rounded-full border border-border bg-card/40 font-sans font-semibold text-muted-foreground hover:text-foreground hover:border-primary/50 transition-colors cursor-pointer"
+                  >
+                    <Icon className="w-5 h-5" /> {label}
+                  </button>
+                ))}
               </div>
             </motion.div>
           </div>
