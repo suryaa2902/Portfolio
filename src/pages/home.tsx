@@ -837,7 +837,7 @@ function CompanyGroup({ company, location, roles, onReadMore }: { company: strin
             )}
             <div className="flex flex-wrap gap-2">
               {role.skills.map((skill, k) => (
-                <span key={k} className="px-2 py-1 text-xs font-mono border border-border bg-background text-muted-foreground rounded-sm">
+                <span key={k} className="px-3 py-1 text-xs font-sans font-medium rounded-full bg-primary/10 text-primary accent-solid">
                   {skill}
                 </span>
               ))}
