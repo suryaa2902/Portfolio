@@ -155,7 +155,7 @@ export function Home() {
 
           {/* Internships, part of Experience */}
           <div id="internships" className="flex items-center gap-4 mt-20 mb-8">
-            <h3 className="text-lg md:text-xl font-bold font-mono tracking-tight text-foreground/80">INTERNSHIPS</h3>
+            <h3 className="text-lg md:text-xl font-bold tracking-tight text-foreground/80">INTERNSHIPS</h3>
             <div className="h-px bg-border flex-grow"></div>
           </div>
           <div className="space-y-12">
@@ -219,7 +219,7 @@ export function Home() {
             />
 
             {/* Business & marketing internship */}
-            <p className="text-xs font-mono text-muted-foreground tracking-wider pt-4">{"// BUSINESS & MARKETING"}</p>
+            <p className="text-xs text-muted-foreground tracking-wider pt-4">BUSINESS & MARKETING</p>
             <CompanyGroup
               company="iSchoolConnect"
               location="Mumbai, India (Remote)"
@@ -327,7 +327,7 @@ export function Home() {
                       key={name}
                       onClick={() => setProjectFilter(name)}
                       aria-pressed={active}
-                      className={`px-4 py-1.5 rounded-full border font-mono text-xs tracking-wider transition-colors cursor-pointer ${active ? "bg-primary accent-solid text-primary-foreground border-transparent" : "border-border text-muted-foreground hover:text-foreground hover:border-primary/50"}`}
+                      className={`px-4 py-1.5 rounded-full border text-xs tracking-wider transition-colors cursor-pointer ${active ? "bg-primary accent-solid text-primary-foreground border-transparent" : "border-border text-muted-foreground hover:text-foreground hover:border-primary/50"}`}
                     >
                       {name.toUpperCase()} <span className="opacity-60 ml-1">{count}</span>
                     </button>
@@ -476,19 +476,19 @@ export function Home() {
             className="mt-12 p-6 border border-border bg-card rounded-sm"
           >
             <h3 className="text-xl font-bold mb-2">Ultrasound Image Analysis of Carotid Artery</h3>
-            <p className="text-muted-foreground mb-4 font-mono text-sm">IEEE International Conference of Computing and Communication Technologies (ICCCT), 2025</p>
+            <p className="text-muted-foreground mb-4 text-sm">IEEE International Conference of Computing and Communication Technologies (ICCCT), 2025</p>
             <p className="text-sm text-muted-foreground mb-4">
               <span className="text-foreground">Authors:</span> S S Suryaa, Srinivas Raman S, Ajay Prakash K, Dr. S. Latha, Dr. P. Muthu
             </p>
             <p className="text-sm text-foreground/80 leading-relaxed mb-6">
-              <span className="text-[10px] font-mono text-primary accent-solid tracking-wider mr-2">IN PLAIN TERMS</span>
+              <span className="text-[10px] text-primary accent-solid tracking-wider mr-2">IN PLAIN TERMS</span>
               Uses image-processing techniques to pick out the artery wall in ultrasound scans of the neck, the first step toward measuring its thickness, an early warning sign of stroke risk.
             </p>
             <a 
               href="https://ieeexplore.ieee.org/document/11019420" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 font-mono text-sm font-semibold bg-primary accent-solid text-primary-foreground hover:bg-primary/85 transition-colors rounded-sm px-4 py-2"
+              className="inline-flex items-center gap-2 text-sm font-semibold bg-primary accent-solid text-primary-foreground hover:bg-primary/85 transition-colors rounded-sm px-4 py-2"
             >
               <ExternalLink className="w-4 h-4" /> VIEW DOCUMENT
             </a>
@@ -497,7 +497,7 @@ export function Home() {
 
         {/* Contact Section */}
         <section id="contact" className="py-24 border-t border-border text-center">
-          <p className="font-mono text-sm tracking-[0.25em] text-primary accent-solid mx-auto mb-5">CONTACT</p>
+          <p className="text-sm tracking-[0.25em] text-primary accent-solid mx-auto mb-5">CONTACT</p>
           <h2 className="text-5xl md:text-7xl font-bold text-foreground mb-6">Let's connect.</h2>
           <p className="font-sans text-lg md:text-xl text-muted-foreground mb-6">
             Got a question, an opportunity, or just want to say hello? Drop a message.
@@ -552,13 +552,13 @@ export function Home() {
 
             {/* Quick Nav */}
             <div>
-              <p className="font-mono text-xs text-muted-foreground tracking-widest mb-4">// NAVIGATE</p>
+              <p className="text-xs text-muted-foreground tracking-widest mb-4">NAVIGATE</p>
               <div className="grid grid-cols-2 gap-y-3 gap-x-4">
                 {(["about", "experience", "talks", "education", "projects", "skills", "contact"] as const).map((id) => (
                   <button
                     key={id}
                     onClick={() => { const el = document.getElementById(id); if (el) window.scrollTo({ top: el.offsetTop - 80, behavior: "smooth" }); }}
-                    className="text-sm text-muted-foreground hover:text-primary font-mono text-left transition-colors"
+                    className="text-sm text-muted-foreground hover:text-primary text-left transition-colors"
                   >
                     {id.toUpperCase()}
                   </button>
@@ -569,7 +569,7 @@ export function Home() {
           </div>
 
           <div className="border-t border-border pt-6 flex flex-col md:flex-row items-center justify-between gap-3">
-            <p className="font-mono text-xs text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               © {new Date().getFullYear()} SURYAA SENTHILKUMAR SHANTHI
             </p>
           </div>
@@ -609,7 +609,7 @@ function HeroPhoto() {
       className="flex flex-col items-center sm:pl-[7vw] shrink-0"
     >
       <div className="relative w-56 h-56 sm:w-[27vw] sm:h-[27vw] sm:max-w-[520px] sm:max-h-[520px] shrink-0">
-        <div className="absolute -inset-1.5 rounded-full bg-[image:var(--brand-gradient-diag)] opacity-80" />
+        <div className="absolute -inset-1.5 rounded-full bg-primary opacity-80" />
         <img
           src={avatarImage}
           alt="Suryaa Senthilkumar Shanthi"
@@ -662,7 +662,7 @@ const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY as string | undefined;
 function ContactForm({ compact = false }: { compact?: boolean }) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const inputClass = "w-full bg-background border border-border px-3 py-2 focus:outline-none focus:border-primary transition-colors text-sm rounded-sm";
-  const labelClass = "text-xs font-mono text-muted-foreground";
+  const labelClass = "text-xs text-muted-foreground";
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -705,7 +705,7 @@ function ContactForm({ compact = false }: { compact?: boolean }) {
       <div className="h-full flex flex-col items-center justify-center text-center py-10">
         <p className="text-lg text-foreground font-semibold mb-2">Message sent. Thank you!</p>
         <p className="text-sm text-muted-foreground mb-6">I'll get back to you soon.</p>
-        <button onClick={() => setStatus("idle")} className="text-xs font-mono text-primary accent-solid border border-primary/30 hover:border-primary/60 px-3 py-1.5 rounded-sm">SEND ANOTHER</button>
+        <button onClick={() => setStatus("idle")} className="text-xs text-primary accent-solid border border-primary/30 hover:border-primary/60 px-3 py-1.5 rounded-sm">SEND ANOTHER</button>
       </div>
     );
   }
@@ -733,7 +733,7 @@ function ContactForm({ compact = false }: { compact?: boolean }) {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="w-full bg-primary text-primary-foreground py-2.5 font-mono font-bold hover:bg-primary/90 transition-colors text-sm rounded-sm disabled:opacity-60 cursor-pointer"
+        className="w-full bg-primary text-primary-foreground py-2.5 font-bold hover:bg-primary/90 transition-colors text-sm rounded-sm disabled:opacity-60 cursor-pointer"
       >
         {status === "sending" ? "SENDING..." : "SEND MESSAGE"}
       </button>
@@ -763,10 +763,10 @@ function ChevronRightIcon(props: any) {
 function SectionHeader({ title, eyebrow, number }: { title: string; eyebrow?: string; number?: string }) {
   return (
     <>
-    {eyebrow && <p className="font-mono text-sm tracking-[0.25em] text-primary accent-solid mb-3">{eyebrow}</p>}
+    {eyebrow && <p className="text-sm tracking-[0.25em] text-primary accent-solid mb-3">{eyebrow}</p>}
     <div className="flex items-center gap-4 mb-8">
-      <h2 className="text-2xl md:text-3xl font-bold font-mono tracking-tight text-foreground">
-        <span className="text-primary mr-2">{"//"}</span>{title.replace(/_/g, " ")}
+      <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
+        {title.replace(/_/g, " ")}
       </h2>
       <div className="h-px bg-border flex-grow"></div>
       {/* Zero-height box so the big number never makes the heading row taller */}
@@ -799,7 +799,7 @@ function CompanyGroup({ company, location, roles, onReadMore }: { company: strin
       {/* Company header */}
       <div className="mb-6">
         <h3 className="text-2xl font-bold text-foreground tracking-tight">{company}</h3>
-        <p className="text-sm font-mono text-muted-foreground mt-1">{location}</p>
+        <p className="text-sm text-muted-foreground mt-1">{location}</p>
       </div>
 
       {/* Roles */}
@@ -830,7 +830,7 @@ function CompanyGroup({ company, location, roles, onReadMore }: { company: strin
                         <ImageIcon className="w-6 h-6 text-muted-foreground/50" />
                       </div>
                     )}
-                    <figcaption className="text-xs font-mono text-muted-foreground">{photo.caption}</figcaption>
+                    <figcaption className="text-xs text-muted-foreground">{photo.caption}</figcaption>
                   </figure>
                 ))}
               </div>
@@ -849,7 +849,7 @@ function CompanyGroup({ company, location, roles, onReadMore }: { company: strin
       {onReadMore && (
         <button
           onClick={onReadMore}
-          className="mt-6 inline-flex items-center gap-1.5 text-xs font-mono text-primary accent-solid hover:text-primary/80 transition-colors border border-primary/30 hover:border-primary/60 px-3 py-1.5 rounded-sm"
+          className="mt-6 inline-flex items-center gap-1.5 text-xs text-primary accent-solid hover:text-primary/80 transition-colors border border-primary/30 hover:border-primary/60 px-3 py-1.5 rounded-sm"
         >
           READ MORE <span className="text-primary/60">→</span>
         </button>
@@ -874,7 +874,7 @@ function EducationCard({ school, degree, date, location, gpa, courses, logo }: a
           </div>
         )}
       </div>
-      <p className="text-primary accent-solid font-mono text-sm mb-4">{degree}</p>
+      <p className="text-primary accent-solid text-sm mb-4">{degree}</p>
       
       <div className="flex flex-col gap-1 text-sm font-mono text-muted-foreground mb-6">
         <span>{date} | {location}</span>
@@ -882,7 +882,7 @@ function EducationCard({ school, degree, date, location, gpa, courses, logo }: a
       </div>
       
       <div>
-        <p className="text-xs font-mono text-muted-foreground mb-2 border-b border-border pb-1">RELEVANT COURSEWORK</p>
+        <p className="text-xs text-muted-foreground mb-2 border-b border-border pb-1">RELEVANT COURSEWORK</p>
         <p className="text-sm text-muted-foreground leading-relaxed">{courses}</p>
       </div>
     </motion.div>
@@ -899,7 +899,7 @@ function SkillCategory({ title, icon, skills, className = "" }: any) {
     >
       <div className="flex items-center gap-3 mb-6">
         {icon}
-        <h3 className="text-lg font-bold font-mono">{title}</h3>
+        <h3 className="text-lg font-bold">{title}</h3>
       </div>
       
       <div className="flex flex-wrap gap-2">
@@ -933,17 +933,17 @@ function GridProjectCard({ title, subtitle, date, description, plain, tags, gith
         <div className="flex items-center gap-2">
           <h3 className="text-base font-bold text-foreground group-hover:text-primary transition-colors leading-tight">{title}</h3>
           {inProgress && (
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-primary/20 text-primary border border-primary/30 shrink-0">IN PROGRESS</span>
+            <span className="text-[10px] px-2 py-0.5 rounded-full bg-primary/20 text-primary border border-primary/30 shrink-0">IN PROGRESS</span>
           )}
         </div>
         <span className="text-xs font-mono text-primary accent-solid shrink-0">{date}</span>
       </div>
-      <p className="text-xs text-muted-foreground font-mono mb-2">{subtitle}</p>
+      <p className="text-xs text-muted-foreground mb-2">{subtitle}</p>
       <div className="flex-1">
         <p className="text-sm text-muted-foreground leading-relaxed">{description}</p>
         {plain && (
           <p className="text-sm text-foreground/80 leading-relaxed mt-3">
-            <span className="text-[10px] font-mono text-primary accent-solid tracking-wider mr-2">IN PLAIN TERMS</span>
+            <span className="text-[10px] text-primary accent-solid tracking-wider mr-2">IN PLAIN TERMS</span>
             {plain}
           </p>
         )}
@@ -958,14 +958,14 @@ function GridProjectCard({ title, subtitle, date, description, plain, tags, gith
           {onReadMore && (
             <button
               onClick={onReadMore}
-              className="inline-flex items-center gap-1 text-xs font-mono text-primary accent-solid hover:text-primary/80 transition-colors border border-primary/30 hover:border-primary/60 px-2 py-0.5 rounded-sm"
+              className="inline-flex items-center gap-1 text-xs text-primary accent-solid hover:text-primary/80 transition-colors border border-primary/30 hover:border-primary/60 px-2 py-0.5 rounded-sm"
             >
               READ MORE →
             </button>
           )}
           {githubUrl && !githubUrl2 && (
             <a href={githubUrl} target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-xs font-mono font-semibold bg-primary accent-solid text-primary-foreground hover:bg-primary/85 transition-colors rounded-sm px-2 py-0.5">
+              className="inline-flex items-center gap-1 text-xs font-semibold bg-primary accent-solid text-primary-foreground hover:bg-primary/85 transition-colors rounded-sm px-2 py-0.5">
               <Github className="w-3 h-3" />
               SOURCE
             </a>
@@ -973,11 +973,11 @@ function GridProjectCard({ title, subtitle, date, description, plain, tags, gith
           {githubUrl && githubUrl2 && (
             <div className="flex items-center gap-2">
               <a href={githubUrl} target="_blank" rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-mono font-semibold bg-primary accent-solid text-primary-foreground hover:bg-primary/85 transition-colors rounded-sm px-2 py-0.5">
+                className="inline-flex items-center gap-1 text-xs font-semibold bg-primary accent-solid text-primary-foreground hover:bg-primary/85 transition-colors rounded-sm px-2 py-0.5">
                 <Github className="w-3 h-3" />C++
               </a>
               <a href={githubUrl2} target="_blank" rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-mono font-semibold bg-primary accent-solid text-primary-foreground hover:bg-primary/85 transition-colors rounded-sm px-2 py-0.5">
+                className="inline-flex items-center gap-1 text-xs font-semibold bg-primary accent-solid text-primary-foreground hover:bg-primary/85 transition-colors rounded-sm px-2 py-0.5">
                 <Github className="w-3 h-3" />VERILOG
               </a>
             </div>
@@ -1007,12 +1007,12 @@ function ProjectCard({ title, subtitle, date, description, tags, githubUrl, gith
           <div className="flex items-center gap-2">
             <h3 className="text-lg font-bold text-foreground group-hover:text-primary transition-colors">{title}</h3>
             {inProgress && (
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-primary/20 text-primary border border-primary/30">IN PROGRESS</span>
+              <span className="text-[10px] px-2 py-0.5 rounded-full bg-primary/20 text-primary border border-primary/30">IN PROGRESS</span>
             )}
           </div>
           <span className="text-xs font-mono text-primary accent-solid shrink-0">{date}</span>
         </div>
-        <p className="text-xs text-muted-foreground font-mono mb-3">{subtitle}</p>
+        <p className="text-xs text-muted-foreground mb-3">{subtitle}</p>
         <p className="text-sm text-muted-foreground leading-relaxed mb-4">{description}</p>
         <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-border">
           <div className="flex flex-wrap gap-2">
@@ -1024,14 +1024,14 @@ function ProjectCard({ title, subtitle, date, description, tags, githubUrl, gith
             {onReadMore && (
               <button
                 onClick={onReadMore}
-                className="inline-flex items-center gap-1.5 text-xs font-mono text-primary accent-solid hover:text-primary/80 transition-colors shrink-0 border border-primary/30 hover:border-primary/60 px-2 py-1 rounded-sm"
+                className="inline-flex items-center gap-1.5 text-xs text-primary accent-solid hover:text-primary/80 transition-colors shrink-0 border border-primary/30 hover:border-primary/60 px-2 py-1 rounded-sm"
               >
                 READ MORE →
               </button>
             )}
             {githubUrl && !githubUrl2 && (
               <a href={githubUrl} target="_blank" rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground hover:text-primary transition-colors shrink-0">
+                className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-primary transition-colors shrink-0">
                 <Github className="w-3.5 h-3.5" />
                 VIEW SOURCE
               </a>
@@ -1039,13 +1039,13 @@ function ProjectCard({ title, subtitle, date, description, tags, githubUrl, gith
             {githubUrl && githubUrl2 && (
               <div className="flex items-center gap-2">
                 <a href={githubUrl} target="_blank" rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground hover:text-primary transition-colors shrink-0">
+                  className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-primary transition-colors shrink-0">
                   <Github className="w-3.5 h-3.5" />
                   C++
                 </a>
                 <span className="text-border text-xs">|</span>
                 <a href={githubUrl2} target="_blank" rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground hover:text-primary transition-colors shrink-0">
+                  className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-primary transition-colors shrink-0">
                   <Github className="w-3.5 h-3.5" />
                   VERILOG
                 </a>
@@ -1064,16 +1064,6 @@ function RobolabsDetailModal({ open, onClose }: { open: boolean; onClose: () => 
     if (open) { document.addEventListener("keydown", onKey); document.body.style.overflow = "hidden"; }
     return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
   }, [open, onClose]);
-
-  const metrics = [
-    { label: "CODEBASE", value: "7,900+", unit: "lines" },
-    { label: "SOURCE MODULES", value: "35", unit: "modules" },
-    { label: "SENSORS FUSED", value: "5", unit: "sensors" },
-    { label: "CONTROL LOOP", value: "15", unit: "Hz" },
-    { label: "VISION PIPELINE", value: "15", unit: "Hz" },
-    { label: "PATH REPLANNING", value: "<100", unit: "ms" },
-    { label: "POSITION TOLERANCE", value: "<3", unit: "cm" },
-  ];
 
   const stack = ["C++ · Full System", "Raspberry Pi 5", "YOLO Object Detection", "Extended Kalman Filter", "A* Path Planning", "Pure Pursuit", "PID Control", "CRC32 Serial Protocol", "Multithreading"];
 
@@ -1094,7 +1084,7 @@ function RobolabsDetailModal({ open, onClose }: { open: boolean; onClose: () => 
             <div className="shrink-0 flex items-center justify-between px-6 py-4 border-b border-border">
               <div className="flex items-center gap-3">
                 <span className="w-2 h-2 rounded-full bg-primary accent-solid animate-pulse" />
-                <span className="font-mono text-xs text-primary tracking-widest">ROBOLABS DETAIL</span>
+                <span className="text-xs text-primary tracking-widest">ROBOLABS DETAIL</span>
               </div>
               <button onClick={onClose} className="p-1.5 rounded-sm hover:bg-primary/10 text-muted-foreground hover:text-foreground transition-colors">
                 <X className="w-4 h-4" />
@@ -1107,31 +1097,25 @@ function RobolabsDetailModal({ open, onClose }: { open: boolean; onClose: () => 
               {/* Tags */}
               <div className="flex flex-wrap gap-2">
                 {["AUTONOMOUS SYSTEMS", "SENSOR FUSION", "PATH PLANNING", "EMBEDDED C++", "COMPUTER VISION", "REAL TIME CONTROL"].map(t => (
-                  <span key={t} className="text-[10px] font-mono px-2 py-0.5 bg-primary/10 border border-primary/20 text-primary rounded-sm">{t}</span>
+                  <span key={t} className="text-[10px] px-2 py-0.5 bg-primary/10 border border-primary/20 text-primary rounded-sm">{t}</span>
                 ))}
               </div>
 
               {/* Title */}
               <div>
                 <h2 className="text-xl font-bold text-foreground mb-1">Robotics Systems Engineer</h2>
-                <p className="font-mono text-xs text-primary accent-solid">Robolabs, LLC · Dublin, CA · May 2025–Present</p>
+                <p className="text-xs text-primary accent-solid">Robolabs, LLC · Dublin, CA · May 2025–Present</p>
               </div>
 
-              {/* Metrics grid */}
-              <div className="grid grid-cols-4 gap-2">
-                {metrics.map(({ label, value, unit }) => (
-                  <div key={label} className="bg-background border border-border rounded-sm p-3">
-                    <p className="text-[9px] font-mono text-muted-foreground mb-1 leading-tight">{label}</p>
-                    <p className="text-lg font-bold text-primary leading-none">{value}</p>
-                    <p className="text-[10px] font-mono text-muted-foreground">{unit}</p>
-                  </div>
-                ))}
-              </div>
+              {/* At a glance */}
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                The system is about 7,900 lines of C++ across 35 modules. It fuses five sensors, runs both the control loop and the vision pipeline at 15 Hz, replans paths in under 100 ms and holds position to within 3 cm.
+              </p>
 
               {/* Architecture diagram */}
               <div className="bg-background border border-border rounded-sm p-4">
-                <p className="text-[10px] font-mono text-muted-foreground mb-3">// SYSTEM ARCHITECTURE</p>
-                <div className="font-mono text-xs text-muted-foreground space-y-1">
+                <p className="text-[10px] text-muted-foreground mb-3">SYSTEM ARCHITECTURE</p>
+                <div className="text-xs text-muted-foreground space-y-1">
                   <p className="text-center text-muted-foreground/50 mb-2">Serial (CRC32)</p>
                   <div className="flex items-start justify-center gap-6">
                     <div className="border border-border/60 rounded-sm p-2.5 text-center min-w-[130px]">
@@ -1163,19 +1147,19 @@ function RobolabsDetailModal({ open, onClose }: { open: boolean; onClose: () => 
                 },
               ].map(({ title, body }) => (
                 <div key={title}>
-                  <p className="text-xs font-mono text-primary mb-2">// {title.toUpperCase()}</p>
+                  <p className="text-xs text-primary mb-2">{title.toUpperCase()}</p>
                   <p className="text-sm text-muted-foreground leading-relaxed">{body}</p>
                 </div>
               ))}
 
               {/* Navigation Stack: A* and Pure Pursuit */}
               <div>
-                <p className="text-xs font-mono text-primary mb-2">// NAVIGATION STACK</p>
+                <p className="text-xs text-primary mb-2">NAVIGATION STACK</p>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-4">
                   Think of the robot as a person trying to walk across a busy room to grab something on the other side. There are tables, chairs, and walls in the way. Before they even take a single step, they need to figure out a route. That's what A* does. And once they have that route, they need to actually walk it smoothly without bumping into anything. That's what Pure Pursuit does. One plans, the other drives.
                 </p>
 
-                <p className="text-[10px] font-mono text-muted-foreground tracking-widest mb-2">HOW A* FIGURES OUT THE ROUTE</p>
+                <p className="text-[10px] text-muted-foreground tracking-widest mb-2">HOW A* FIGURES OUT THE ROUTE</p>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-4">
                   The first thing A* does is lay an invisible checkerboard over the entire field. Every square on that checkerboard is either safe to drive through or it isn't. Obstacles of different shapes and sizes get marked as off limits. The robot's own body size is also accounted for, so the boundaries of every obstacle are puffed outward a little to make sure the robot's center never gets too close.
                 </p>
@@ -1196,7 +1180,7 @@ function RobolabsDetailModal({ open, onClose }: { open: boolean; onClose: () => 
                   The raw path that comes out of A* is a bit ugly though. Because movement is locked to eight directions on a grid, the path looks like a staircase with sharp 45 and 90 degree corners. To fix this, the path gets smoothed out multiple times by nudging each point slightly toward the average of its two neighbors. Do that enough times and the sharp corners melt into gentle curves. After smoothing, the handful of waypoints gets filled in with densely spaced points every inch or so, giving the robot a very detailed line to follow.
                 </p>
 
-                <p className="text-[10px] font-mono text-muted-foreground tracking-widest mb-2">HOW PURE PURSUIT ACTUALLY DRIVES THE ROBOT</p>
+                <p className="text-[10px] text-muted-foreground tracking-widest mb-2">HOW PURE PURSUIT ACTUALLY DRIVES THE ROBOT</p>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-4">
                   Now the robot has a smooth, dense list of points stretching from where it is to where it needs to go. Pure Pursuit takes over from here.
                 </p>
@@ -1210,7 +1194,7 @@ function RobolabsDetailModal({ open, onClose }: { open: boolean; onClose: () => 
                   Before the robot starts moving it first spins in place to face roughly toward the path ahead. Then it gently ramps up speed rather than slamming to full throttle, and when it gets close to the destination it gradually brakes to a smooth stop. If extra precision is needed at the end, it can switch to a PID controller to nail the exact final position.
                 </p>
 
-                <p className="text-[10px] font-mono text-muted-foreground tracking-widest mb-2">HOW THE TWO CONNECT</p>
+                <p className="text-[10px] text-muted-foreground tracking-widest mb-2">HOW THE TWO CONNECT</p>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-4">
                   A* and Pure Pursuit are two stages of the same pipeline. A* runs first and produces the path, a list of coordinates from where the robot is to where it needs to go, laid out to avoid every obstacle on the field. Pure Pursuit runs second and consumes that path, chasing a moving target point along it every 20 milliseconds until the robot arrives.
                 </p>
@@ -1227,7 +1211,7 @@ function RobolabsDetailModal({ open, onClose }: { open: boolean; onClose: () => 
                 },
               ].map(({ title, body }) => (
                 <div key={title}>
-                  <p className="text-xs font-mono text-primary mb-2">// {title.toUpperCase()}</p>
+                  <p className="text-xs text-primary mb-2">{title.toUpperCase()}</p>
                   <p className="text-sm text-muted-foreground leading-relaxed">{body}</p>
                 </div>
               ))}
@@ -1240,7 +1224,7 @@ function RobolabsDetailModal({ open, onClose }: { open: boolean; onClose: () => 
 
               {/* Pose Estimation and Localization (EKF) */}
               <div>
-                <p className="text-xs font-mono text-primary mb-2">// POSE ESTIMATION AND LOCALIZATION (EKF)</p>
+                <p className="text-xs text-primary mb-2">POSE ESTIMATION AND LOCALIZATION (EKF)</p>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-4">
                   The AMR needs to know where it is at all times. It draws on three sources: wheel encoders for odometry, an IMU for heading, and dual navigation sensors for absolute position. None of them are perfect on their own. Odometry drifts over time, and navigation sensor readings can bounce off nearby walls and report the wrong location. The Extended Kalman Filter is what combines all three into the best possible position estimate at any given moment.
                 </p>
@@ -1255,33 +1239,33 @@ function RobolabsDetailModal({ open, onClose }: { open: boolean; onClose: () => 
                     { label: "WALL / SINGLE SENSOR", value: "15x / 10x σ" },
                   ].map(({ label, value }) => (
                     <div key={label} className="bg-background border border-border rounded-sm p-3">
-                      <p className="text-[10px] font-mono text-muted-foreground mb-1">{label}</p>
-                      <p className="text-sm font-bold font-mono text-foreground">{value}</p>
+                      <p className="text-[10px] text-muted-foreground mb-1">{label}</p>
+                      <p className="text-sm font-bold text-foreground">{value}</p>
                     </div>
                   ))}
                 </div>
 
-                <p className="text-[10px] font-mono text-muted-foreground tracking-widest mb-2">INITIALIZATION</p>
+                <p className="text-[10px] text-muted-foreground tracking-widest mb-2">INITIALIZATION</p>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-4">
                   On startup the AMR has no idea where it is. The filter begins with a rough guess of (0, 0) and sets its confidence matrix P to 10000, effectively saying it knows nothing. Before doing anything else, it waits for both navigation sensors to report a signal quality of 99 or higher, averages their readings, and treats that as the true starting position, with the IMU heading synced to match. P is then reset to a small value that reflects this new confidence.
                 </p>
 
-                <p className="text-[10px] font-mono text-muted-foreground tracking-widest mb-2">PREDICT STEP</p>
+                <p className="text-[10px] text-muted-foreground tracking-widest mb-2">PREDICT STEP</p>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-4">
                   From there the filter runs every 10 milliseconds in two steps. The first is prediction: the wheel encoders report how far the AMR moved in x and y, and the IMU reports how much it rotated, and both are added directly to the current estimate. This is dead reckoning, essentially closing your eyes and counting your steps. Because odometry is imperfect, P grows slightly every cycle to reflect the uncertainty building up. Heading works differently: the IMU is treated as fully authoritative, so the heading in the state is simply overwritten with the raw IMU reading each cycle rather than filtered.
                 </p>
 
-                <p className="text-[10px] font-mono text-muted-foreground tracking-widest mb-2">UPDATE STEP</p>
+                <p className="text-[10px] text-muted-foreground tracking-widest mb-2">UPDATE STEP</p>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-4">
                   The second step folds in a navigation sensor reading, and each sensor is processed independently. A reading only survives if it passes several checks: quality below 97 is ignored outright, a jump of more than 3 cm since the last cycle is treated as signal bounce and ignored, and a reading more than 10 cm from the current estimate is treated as an outlier and ignored. Near a wall, navigation sensor uncertainty is inflated 15 times over to account for reflections, and if only one sensor is reporting, uncertainty is inflated 10 times over since there is no second reading to cross check against.
                 </p>
 
-                <p className="text-[10px] font-mono text-muted-foreground tracking-widest mb-2">THE KALMAN GAIN</p>
+                <p className="text-[10px] text-muted-foreground tracking-widest mb-2">THE KALMAN GAIN</p>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-                  A reading that survives those checks is folded in through the Kalman Gain, <span className="text-foreground font-mono">K = P / (P + σ²)</span>, which is the core of the whole system. Sigma is the navigation sensor uncertainty, and it dominates the result: an untrustworthy reading with a large sigma collapses K toward zero and barely moves the state, while a trustworthy reading with a small sigma makes K meaningful. P then decides how large the correction is. A lost AMR with a large P gets pulled heavily toward the new reading, while a confident AMR with a small P only gets nudged slightly to correct for accumulated drift. After each correction P shrinks, since the reading provided new information and the AMR is now more certain of its position. Both navigation sensors go through this every cycle, so a good cycle corrects the state twice.
+                  A reading that survives those checks is folded in through the Kalman Gain, <span className="text-foreground">K = P / (P + σ²)</span>, which is the core of the whole system. Sigma is the navigation sensor uncertainty, and it dominates the result: an untrustworthy reading with a large sigma collapses K toward zero and barely moves the state, while a trustworthy reading with a small sigma makes K meaningful. P then decides how large the correction is. A lost AMR with a large P gets pulled heavily toward the new reading, while a confident AMR with a small P only gets nudged slightly to correct for accumulated drift. After each correction P shrinks, since the reading provided new information and the AMR is now more certain of its position. Both navigation sensors go through this every cycle, so a good cycle corrects the state twice.
                 </p>
 
-                <p className="text-[10px] font-mono text-muted-foreground tracking-widest mb-2">OUTPUT</p>
+                <p className="text-[10px] text-muted-foreground tracking-widest mb-2">OUTPUT</p>
                 <p className="text-sm text-muted-foreground leading-relaxed">
                   The result, x, y, and heading, is handed to Pure Pursuit every cycle, which uses it to steer the AMR along its planned path.
                 </p>
@@ -1305,31 +1289,31 @@ function RobolabsDetailModal({ open, onClose }: { open: boolean; onClose: () => 
                 },
               ].map(({ title, body }) => (
                 <div key={title}>
-                  <p className="text-xs font-mono text-primary mb-2">// {title.toUpperCase()}</p>
+                  <p className="text-xs text-primary mb-2">{title.toUpperCase()}</p>
                   <p className="text-sm text-muted-foreground leading-relaxed">{body}</p>
                 </div>
               ))}
 
               {/* CRC32 Error Detection */}
               <div>
-                <p className="text-xs font-mono text-primary mb-2">// CRC32 ERROR DETECTION</p>
+                <p className="text-xs text-primary mb-2">CRC32 ERROR DETECTION</p>
 
-                <p className="text-[10px] font-mono text-muted-foreground tracking-widest mb-2">THE PROBLEM</p>
+                <p className="text-[10px] text-muted-foreground tracking-widest mb-2">THE PROBLEM</p>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-4">
                   The Raspberry Pi sends vision data to the ARM embedded controller over a physical serial wire, and that wire runs through the same chassis as the drive motors and other switching electronics. Every one of those components throws off electromagnetic interference when it switches on or off, and that interference can induce small voltage spikes on nearby wires. A spike at the wrong moment flips a bit, a zero becomes a one, and the AMR ends up trying to navigate toward coordinates that were never actually sent. The serial link itself has no built in protection against this. Bytes just arrive and get accepted, so without a way to verify the data, corruption would go unnoticed until the AMR acted on it.
                 </p>
 
-                <p className="text-[10px] font-mono text-muted-foreground tracking-widest mb-2">HOW IT WORKS</p>
+                <p className="text-[10px] text-muted-foreground tracking-widest mb-2">HOW IT WORKS</p>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-4">
                   CRC32 treats the payload as one large binary number and divides it by a fixed polynomial (0x04C11DB7, the same one used in Ethernet frames, ZIP archives, and PNG files). The sender runs the payload through that division and appends the 4 byte remainder to the packet. The receiver repeats the same calculation on the same bytes and compares its own result to the one that arrived. A match means the data is intact, and any difference, even a single flipped bit, means the packet gets thrown away and the system just waits for the next one. The lookup table the algorithm needs is generated the first time communication starts rather than hardcoded ahead of time, so it only costs memory once the link is actually in use.
                 </p>
 
-                <p className="text-[10px] font-mono text-muted-foreground tracking-widest mb-2">WHY NOT SOMETHING SIMPLER</p>
+                <p className="text-[10px] text-muted-foreground tracking-widest mb-2">WHY NOT SOMETHING SIMPLER</p>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-4">
                   A basic byte sum would catch a single flipped bit, but it has an obvious blind spot: if one bit flips from one to zero somewhere and another flips from zero to one somewhere else, the sum comes out identical and the corruption disappears. A plain XOR has the same weakness. CRC32 does not, because its polynomial structure makes almost any combination of errors, including bursts of consecutive corrupted bits, produce a different result. The odds of a corrupted packet slipping through undetected work out to roughly one in four billion, which is not a risk worth worrying about over the length of a run.
                 </p>
 
-                <p className="text-[10px] font-mono text-muted-foreground tracking-widest mb-2">A LIGHTER VERSION FOR THE ROBOT TO ROBOT LINK</p>
+                <p className="text-[10px] text-muted-foreground tracking-widest mb-2">A LIGHTER VERSION FOR THE ROBOT TO ROBOT LINK</p>
                 <p className="text-sm text-muted-foreground leading-relaxed">
                   The link between partner AMRs uses a shorter 16 bit version of the same idea, on purpose. That connection runs over a dedicated radio band in a far cleaner electrical environment than a wire sitting next to motor controllers, so the error rate is naturally lower and the lighter checksum is enough. The payoff is a smaller packet, which matters when position updates are going back and forth ten times a second for the whole run.
                 </p>
@@ -1337,8 +1321,8 @@ function RobolabsDetailModal({ open, onClose }: { open: boolean; onClose: () => 
 
               {/* CRC32 diagram */}
               <div className="bg-background border border-border rounded-sm p-4">
-                <p className="text-[10px] font-mono text-muted-foreground mb-3">// HOW A PACKET GETS CHECKED</p>
-                <div className="font-mono text-xs text-muted-foreground space-y-1 text-center">
+                <p className="text-[10px] text-muted-foreground mb-3">HOW A PACKET GETS CHECKED</p>
+                <div className="text-xs text-muted-foreground space-y-1 text-center">
                   <p>Data: 0xAA, 0x55, 0xCC, 0x33, payload...</p>
                   <p className="text-primary">↓ polynomial division</p>
                   <p className="text-foreground">CRC32 checksum → appended to packet</p>
@@ -1347,19 +1331,19 @@ function RobolabsDetailModal({ open, onClose }: { open: boolean; onClose: () => 
 
               {/* Thread Safety / Mutex Protection */}
               <div>
-                <p className="text-xs font-mono text-primary mb-2">// THREAD SAFETY (MUTEX PROTECTION)</p>
+                <p className="text-xs text-primary mb-2">THREAD SAFETY (MUTEX PROTECTION)</p>
 
-                <p className="text-[10px] font-mono text-muted-foreground tracking-widest mb-2">THE PROBLEM</p>
+                <p className="text-[10px] text-muted-foreground tracking-widest mb-2">THE PROBLEM</p>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-4">
                   The embedded controller runs a real time OS with several threads active at once: a sensor fusion loop refreshing on its own timer, the autonomous driving routine, the high priority vision data receiver, and a display loop. All of them can touch the same position data. If the fusion thread is halfway through updating that data, say it has written the new x coordinate but not yet the new y, and the driving thread reads position at that exact moment, it gets a mix of new and old values that never actually corresponded to a real point in time. The AMR ends up steering toward a phantom position, and there is no error message, just quietly wrong numbers driving quietly wrong decisions.
                 </p>
 
-                <p className="text-[10px] font-mono text-muted-foreground tracking-widest mb-2">HOW IT WORKS</p>
+                <p className="text-[10px] text-muted-foreground tracking-widest mb-2">HOW IT WORKS</p>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-4">
                   A mutex, short for mutual exclusion, is a lock. Any thread that wants to read or write the shared position data has to acquire the lock first, and if another thread already holds it, the requesting thread waits its turn. The fusion thread grabs the lock, reads both sensors, computes a confidence weighted average, updates velocity from the change since the last cycle, and only releases the lock once all of that is done. Anything else that needs the current position, whether that is the navigation logic or the display, has to wait for the lock to free up, which guarantees it always reads a complete, self consistent snapshot rather than a jumbled mix of two different update cycles.
                 </p>
 
-                <p className="text-[10px] font-mono text-muted-foreground tracking-widest mb-2">WHAT HAPPENS WITHOUT IT</p>
+                <p className="text-[10px] text-muted-foreground tracking-widest mb-2">WHAT HAPPENS WITHOUT IT</p>
                 <p className="text-sm text-muted-foreground leading-relaxed">
                   Without the lock, the two threads operate on the same memory with no coordination, and the scheduler has no concept of data consistency. A thread can get interrupted mid write at any point, and whichever thread reads next gets whatever partial state happens to be sitting there. The result is nondeterministic. It might work fine for a while and then fail without warning, and worse, these bugs depend on exact timing that shifts with processor load, so they rarely show up in testing and can appear for the first time when it matters most. The mutex does not just make failures less likely, it removes the entire class of problem.
                 </p>
@@ -1373,10 +1357,10 @@ function RobolabsDetailModal({ open, onClose }: { open: boolean; onClose: () => 
 
               {/* Stack */}
               <div>
-                <p className="text-[10px] font-mono text-muted-foreground mb-3">// STACK</p>
+                <p className="text-[10px] text-muted-foreground mb-3">STACK</p>
                 <div className="flex flex-wrap gap-2">
                   {stack.map(s => (
-                    <span key={s} className="text-[10px] font-mono px-2 py-0.5 bg-primary/10 border border-primary/20 text-primary rounded-sm">{s}</span>
+                    <span key={s} className="text-[10px] px-2 py-0.5 bg-primary/10 border border-primary/20 text-primary rounded-sm">{s}</span>
                   ))}
                 </div>
               </div>
@@ -1434,7 +1418,7 @@ function CVModal({ open, onClose }: { open: boolean; onClose: () => void }) {
             <div className="relative z-10 shrink-0 flex items-center justify-between px-6 py-3.5" style={{ borderBottom: "1px solid rgba(255,255,255,0.07)", background: "rgba(255,255,255,0.02)" }}>
               <div className="flex items-center gap-3">
                 <span className="w-2 h-2 rounded-full animate-pulse" style={{ background: "rgba(250,204,21,1)", boxShadow: "0 0 8px rgba(250,204,21,0.8)" }} />
-                <span className="font-mono text-xs tracking-widest" style={{ background: "var(--brand-gradient)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
+                <span className="text-xs tracking-widest text-primary">
                   CURRICULUM VITAE
                 </span>
               </div>
@@ -1442,7 +1426,7 @@ function CVModal({ open, onClose }: { open: boolean; onClose: () => void }) {
                 <a
                   href="/resume.pdf"
                   download="Suryaa_Senthilkumar_Shanthi_Resume.pdf"
-                  className="inline-flex items-center gap-1.5 text-[10px] font-mono px-3 py-1.5 rounded-full transition-all"
+                  className="inline-flex items-center gap-1.5 text-[10px] px-3 py-1.5 rounded-full transition-all"
                   style={{ background: "rgba(250,204,21,0.1)", border: "1px solid rgba(250,204,21,0.25)", color: "rgba(250,204,21,0.9)" }}
                 >
                   <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3M3 17v3a2 2 0 002 2h14a2 2 0 002-2v-3" /></svg>
@@ -1524,7 +1508,7 @@ function KrittikaReportModal({ open, onClose }: { open: boolean; onClose: () => 
             <div className="relative z-10 shrink-0 flex items-center justify-between px-6 py-3.5" style={{ borderBottom: "1px solid rgba(255,255,255,0.07)", background: "rgba(255,255,255,0.02)" }}>
               <div className="flex items-center gap-3">
                 <span className="w-2 h-2 rounded-full animate-pulse" style={{ background: "rgba(250,204,21,1)", boxShadow: "0 0 8px rgba(250,204,21,0.8)" }} />
-                <span className="font-mono text-xs tracking-widest" style={{ background: "var(--brand-gradient)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
+                <span className="text-xs tracking-widest text-primary">
                   KRITTIKA · RESEARCH REPORT
                 </span>
               </div>
@@ -1586,7 +1570,7 @@ function OOODetailModal({ open, onClose }: { open: boolean; onClose: () => void 
             <div className="flex items-center justify-between px-6 py-4 border-b border-border shrink-0">
               <div className="flex items-center gap-3">
                 <span className="w-2 h-2 rounded-full bg-primary accent-solid" />
-                <span className="font-mono text-xs text-primary tracking-widest">PROJECT DETAIL</span>
+                <span className="text-xs text-primary tracking-widest">PROJECT DETAIL</span>
               </div>
               <button onClick={onClose} className="p-1.5 rounded-sm hover:bg-primary/10 text-muted-foreground hover:text-foreground transition-colors">
                 <X className="w-4 h-4" />
@@ -1600,7 +1584,7 @@ function OOODetailModal({ open, onClose }: { open: boolean; onClose: () => void 
               <div>
                 <div className="flex flex-wrap gap-2 mb-4">
                   {["COMPUTER ARCHITECTURE", "OUT OF ORDER EXECUTION", "REGISTER RENAMING", "C++", "PIPELINE SIMULATION"].map(t => (
-                    <span key={t} className="text-[10px] font-mono px-2 py-0.5 bg-primary/10 border border-primary/20 text-primary rounded-sm">{t}</span>
+                    <span key={t} className="text-[10px] px-2 py-0.5 bg-primary/10 border border-primary/20 text-primary rounded-sm">{t}</span>
                   ))}
                 </div>
                 <h2 className="text-2xl font-bold text-foreground mb-3">A Cycle-Accurate Superscalar Pipeline Simulator with Out-of-Order Execution and Register Renaming</h2>
@@ -1611,7 +1595,7 @@ function OOODetailModal({ open, onClose }: { open: boolean; onClose: () => void 
 
               {/* Spec table */}
               <div>
-                <p className="font-mono text-xs text-muted-foreground tracking-widest mb-4">// SPECIFICATIONS</p>
+                <p className="text-xs text-muted-foreground tracking-widest mb-4">SPECIFICATIONS</p>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                   {[
                     { label: "PIPELINE STAGES", value: "7 stages" },
@@ -1622,8 +1606,8 @@ function OOODetailModal({ open, onClose }: { open: boolean; onClose: () => void 
                     { label: "BENCHMARKS", value: "SPEC2006" },
                   ].map(({ label, value }) => (
                     <div key={label} className="bg-background border border-border rounded-sm p-3">
-                      <p className="text-[10px] font-mono text-muted-foreground mb-1">{label}</p>
-                      <p className="text-sm font-bold font-mono text-foreground">{value}</p>
+                      <p className="text-[10px] text-muted-foreground mb-1">{label}</p>
+                      <p className="text-sm font-bold text-foreground">{value}</p>
                     </div>
                   ))}
                 </div>
@@ -1631,7 +1615,7 @@ function OOODetailModal({ open, onClose }: { open: boolean; onClose: () => void 
 
               {/* Pipeline Structure */}
               <div>
-                <p className="font-mono text-xs text-muted-foreground tracking-widest mb-3">// PIPELINE STRUCTURE</p>
+                <p className="text-xs text-muted-foreground tracking-widest mb-3">PIPELINE STRUCTURE</p>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-3">
                   The 7-stage pipeline models Fetch, Decode, Rename, Dispatch, Issue, Execute, and Commit. The Rename stage maps architectural registers to physical registers using a RAT, eliminating WAR and WAW hazards and allowing true out-of-order execution limited only by RAW data dependencies.
                 </p>
@@ -1642,7 +1626,7 @@ function OOODetailModal({ open, onClose }: { open: boolean; onClose: () => void 
 
               {/* Scheduling Policies */}
               <div>
-                <p className="font-mono text-xs text-muted-foreground tracking-widest mb-3">// SCHEDULING POLICIES</p>
+                <p className="text-xs text-muted-foreground tracking-widest mb-3">SCHEDULING POLICIES</p>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-3">
                   The simulator implements two issue policies: <span className="text-foreground">in-order</span> (instructions issue in program order) and <span className="text-foreground">oldest-ready-first</span> (OOO, where the oldest instruction with all operands ready is issued first). These are crossed with two load latency models (1 cycle and 4 cycles) to produce four configurations whose IPC is compared across SPEC2006 workloads.
                 </p>
@@ -1650,7 +1634,7 @@ function OOODetailModal({ open, onClose }: { open: boolean; onClose: () => void 
 
               {/* Comparison table */}
               <div>
-                <p className="font-mono text-xs text-muted-foreground tracking-widest mb-4">// CONFIGURATION COMPARISON</p>
+                <p className="text-xs text-muted-foreground tracking-widest mb-4">CONFIGURATION COMPARISON</p>
                 <div className="grid grid-cols-2 gap-3">
                   {[
                     {
@@ -1680,10 +1664,10 @@ function OOODetailModal({ open, onClose }: { open: boolean; onClose: () => void 
                   ].map(({ policy, latency, tag, desc }) => (
                     <div key={policy + tag} className="bg-background border border-border rounded-sm p-4 flex flex-col gap-2">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-mono font-bold text-foreground">{policy}</span>
+                        <span className="text-xs font-bold text-foreground">{policy}</span>
                         <span className="text-[10px] font-mono text-primary px-1.5 py-0.5 bg-primary/10 border border-primary/20 rounded-sm">{tag}</span>
                       </div>
-                      <p className="text-[10px] font-mono text-muted-foreground">{latency}</p>
+                      <p className="text-[10px] text-muted-foreground">{latency}</p>
                       <p className="text-xs text-muted-foreground leading-relaxed">{desc}</p>
                     </div>
                   ))}
@@ -1692,7 +1676,7 @@ function OOODetailModal({ open, onClose }: { open: boolean; onClose: () => void 
 
               {/* Key finding */}
               <div>
-                <p className="font-mono text-xs text-muted-foreground tracking-widest mb-3">// KEY FINDING</p>
+                <p className="text-xs text-muted-foreground tracking-widest mb-3">KEY FINDING</p>
                 <blockquote className="border-l-2 border-primary pl-4 py-1 bg-primary/5 rounded-r-sm">
                   <p className="text-sm text-muted-foreground leading-relaxed italic">
                     "The gap between in order and out of order scheduling widens dramatically as load latency increases. This is precisely the motivation for out of order execution in real processors: memory latency is not fixed, cache misses can cost hundreds of cycles, and the only way to hide that latency is to find independent work to execute while the load is pending. The simulator quantifies exactly how much of that latency can be recovered as a function of the instruction mix and pipeline width."
@@ -1702,10 +1686,10 @@ function OOODetailModal({ open, onClose }: { open: boolean; onClose: () => void 
 
               {/* Tools */}
               <div>
-                <p className="font-mono text-xs text-muted-foreground tracking-widest mb-3">// TOOLS</p>
+                <p className="text-xs text-muted-foreground tracking-widest mb-3">TOOLS</p>
                 <div className="flex flex-col gap-2">
                   <div className="flex items-center gap-3 p-3 bg-background border border-border rounded-sm">
-                    <span className="font-mono text-xs text-primary font-bold">C++</span>
+                    <span className="text-xs text-primary font-bold">C++</span>
                     <span className="text-muted-foreground text-xs">:</span>
                     <span className="text-xs text-muted-foreground">Full Simulator</span>
                   </div>
@@ -1717,7 +1701,7 @@ function OOODetailModal({ open, onClose }: { open: boolean; onClose: () => void 
                 <a
                   href="https://github.com/suryaa2902/Out-of-Order-Pipeline-with-In-Order-Commit"
                   target="_blank" rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-mono font-semibold bg-primary accent-solid text-primary-foreground hover:bg-primary/85 transition-colors rounded-sm px-4 py-2"
+                  className="inline-flex items-center gap-2 text-sm font-semibold bg-primary accent-solid text-primary-foreground hover:bg-primary/85 transition-colors rounded-sm px-4 py-2"
                 >
                   <Github className="w-4 h-4" />
                   VIEW SOURCE: github.com/suryaa2902/Out-of-Order-Pipeline-with-In-Order-Commit
@@ -1773,7 +1757,7 @@ function SRAMDetailModal({ open, onClose }: { open: boolean; onClose: () => void
             <div className="flex items-center justify-between px-6 py-4 border-b border-border shrink-0">
               <div className="flex items-center gap-3">
                 <span className="w-2 h-2 rounded-full bg-primary accent-solid" />
-                <span className="font-mono text-xs text-primary tracking-widest">PROJECT DETAIL</span>
+                <span className="text-xs text-primary tracking-widest">PROJECT DETAIL</span>
               </div>
               <button onClick={onClose} className="p-1.5 rounded-sm hover:bg-primary/10 text-muted-foreground hover:text-foreground transition-colors">
                 <X className="w-4 h-4" />
@@ -1787,7 +1771,7 @@ function SRAMDetailModal({ open, onClose }: { open: boolean; onClose: () => void
               <div>
                 <div className="flex flex-wrap gap-2 mb-4">
                   {["VLSI", "MEMORY DESIGN", "CADENCE VIRTUOSO", "VERILOG", "XILINX VIVADO"].map(t => (
-                    <span key={t} className="text-[10px] font-mono px-2 py-0.5 bg-primary/10 border border-primary/20 text-primary rounded-sm">{t}</span>
+                    <span key={t} className="text-[10px] px-2 py-0.5 bg-primary/10 border border-primary/20 text-primary rounded-sm">{t}</span>
                   ))}
                 </div>
                 <h2 className="text-2xl font-bold text-foreground mb-3">Designing a 512-bit SRAM from the Ground Up</h2>
@@ -1798,7 +1782,7 @@ function SRAMDetailModal({ open, onClose }: { open: boolean; onClose: () => void
 
               {/* Spec table */}
               <div>
-                <p className="font-mono text-xs text-muted-foreground tracking-widest mb-4">// SPECIFICATIONS</p>
+                <p className="text-xs text-muted-foreground tracking-widest mb-4">SPECIFICATIONS</p>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                   {[
                     { label: "ARRAY SIZE", value: "512 bits" },
@@ -1809,8 +1793,8 @@ function SRAMDetailModal({ open, onClose }: { open: boolean; onClose: () => void
                     { label: "MUX", value: "4:1 TG" },
                   ].map(({ label, value }) => (
                     <div key={label} className="bg-background border border-border rounded-sm p-3">
-                      <p className="text-[10px] font-mono text-muted-foreground mb-1">{label}</p>
-                      <p className="text-sm font-bold font-mono text-foreground">{value}</p>
+                      <p className="text-[10px] text-muted-foreground mb-1">{label}</p>
+                      <p className="text-sm font-bold text-foreground">{value}</p>
                     </div>
                   ))}
                 </div>
@@ -1818,18 +1802,18 @@ function SRAMDetailModal({ open, onClose }: { open: boolean; onClose: () => void
 
               {/* Cell Design */}
               <div>
-                <p className="font-mono text-xs text-muted-foreground tracking-widest mb-3">// CELL DESIGN</p>
+                <p className="text-xs text-muted-foreground tracking-widest mb-3">CELL DESIGN</p>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-3">
-                  The 6T SRAM cell is built from two cross-coupled inverters, forming the storage latch, gated by two NMOS access transistors. Stability depends critically on transistor sizing. The <span className="text-foreground font-mono">cell ratio</span> (pull-down strength vs. access) governs read SNM, while the <span className="text-foreground font-mono">pull-up ratio</span> (access vs. pull-up) determines write-ability.
+                  The 6T SRAM cell is built from two cross-coupled inverters, forming the storage latch, gated by two NMOS access transistors. Stability depends critically on transistor sizing. The <span className="text-foreground">cell ratio</span> (pull-down strength vs. access) governs read SNM, while the <span className="text-foreground">pull-up ratio</span> (access vs. pull-up) determines write-ability.
                 </p>
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  Sizing was swept in Cadence Virtuoso DC simulations across Wpu : Wax : Wpd combinations. The final choice of <span className="text-foreground font-mono">100 : 150 : 230 nm</span> was selected to maintain a positive write margin and adequate read static noise margin (SNM) simultaneously; a non-trivial trade-off at this feature size.
+                  Sizing was swept in Cadence Virtuoso DC simulations across Wpu : Wax : Wpd combinations. The final choice of <span className="text-foreground">100 : 150 : 230 nm</span> was selected to maintain a positive write margin and adequate read static noise margin (SNM) simultaneously; a non-trivial trade-off at this feature size.
                 </p>
               </div>
 
               {/* Write Margin */}
               <div>
-                <p className="font-mono text-xs text-muted-foreground tracking-widest mb-3">// WRITE MARGIN</p>
+                <p className="text-xs text-muted-foreground tracking-widest mb-3">WRITE MARGIN</p>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-4">
                   Write margin analysis was performed by sweeping transistor widths and measuring the minimum write voltage required to flip the cell. The butterfly curve method was used to extract SNM at each sizing point.
                 </p>
@@ -1842,7 +1826,7 @@ function SRAMDetailModal({ open, onClose }: { open: boolean; onClose: () => void
 
               {/* Column Circuitry */}
               <div>
-                <p className="font-mono text-xs text-muted-foreground tracking-widest mb-3">// COLUMN CIRCUITRY</p>
+                <p className="text-xs text-muted-foreground tracking-widest mb-3">COLUMN CIRCUITRY</p>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-3">
                   Each column pair includes a <span className="text-foreground">precharge circuit</span> that equalises BL and BLB to V<sub>DD</sub> before every access cycle, ensuring a clean differential for the sense amplifier. A PMOS equaliser transistor is also included to minimise precharge time.
                 </p>
@@ -1850,13 +1834,13 @@ function SRAMDetailModal({ open, onClose }: { open: boolean; onClose: () => void
                   The <span className="text-foreground">sense amplifier</span> (cross-coupled latch type) detects the small differential signal developed during a read and amplifies it to full logic levels. It is enabled only after the differential has grown to a reliable threshold to prevent meta-stability.
                 </p>
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  Column selection uses a <span className="text-foreground font-mono">4:1 transmission-gate MUX</span> at L=45nm, W=90nm to route one of four bitline pairs to the shared sense amplifier, reducing area without sacrificing read performance.
+                  Column selection uses a <span className="text-foreground">4:1 transmission-gate MUX</span> at L=45nm, W=90nm to route one of four bitline pairs to the shared sense amplifier, reducing area without sacrificing read performance.
                 </p>
               </div>
 
               {/* Read Operation */}
               <div>
-                <p className="font-mono text-xs text-muted-foreground tracking-widest mb-3">// READ OPERATION</p>
+                <p className="text-xs text-muted-foreground tracking-widest mb-3">READ OPERATION</p>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-3">
                   During a read, both bitlines are precharged to V<sub>DD</sub>. The wordline then activates the access transistors, allowing the stored node to discharge one bitline. The resulting differential (typically 50–150 mV) is detected by the sense amplifier.
                 </p>
@@ -1867,7 +1851,7 @@ function SRAMDetailModal({ open, onClose }: { open: boolean; onClose: () => void
 
               {/* Tools */}
               <div>
-                <p className="font-mono text-xs text-muted-foreground tracking-widest mb-3">// TOOLS</p>
+                <p className="text-xs text-muted-foreground tracking-widest mb-3">TOOLS</p>
                 <div className="flex flex-col gap-2">
                   {[
                     { name: "CADENCE VIRTUOSO", role: "Schematic & Layout" },
@@ -1875,7 +1859,7 @@ function SRAMDetailModal({ open, onClose }: { open: boolean; onClose: () => void
                     { name: "XILINX VIVADO", role: "Simulation & Waveform" },
                   ].map(({ name, role }) => (
                     <div key={name} className="flex items-center gap-3 p-3 bg-background border border-border rounded-sm">
-                      <span className="font-mono text-xs text-primary font-bold">{name}</span>
+                      <span className="text-xs text-primary font-bold">{name}</span>
                       <span className="text-muted-foreground text-xs">:</span>
                       <span className="text-xs text-muted-foreground">{role}</span>
                     </div>
@@ -1889,7 +1873,7 @@ function SRAMDetailModal({ open, onClose }: { open: boolean; onClose: () => void
                   href="https://github.com/suryaa2902/512-bit-SRAM"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-mono font-semibold bg-primary accent-solid text-primary-foreground hover:bg-primary/85 transition-colors rounded-sm px-4 py-2"
+                  className="inline-flex items-center gap-2 text-sm font-semibold bg-primary accent-solid text-primary-foreground hover:bg-primary/85 transition-colors rounded-sm px-4 py-2"
                 >
                   <Github className="w-4 h-4" />
                   VIEW SOURCE: github.com/suryaa2902/512-bit-SRAM
@@ -1942,7 +1926,7 @@ function CacheDetailModal({ open, onClose }: { open: boolean; onClose: () => voi
             <div className="flex items-center justify-between px-6 py-4 border-b border-border shrink-0">
               <div className="flex items-center gap-3">
                 <span className="w-2 h-2 rounded-full bg-primary accent-solid" />
-                <span className="font-mono text-xs text-primary tracking-widest">PROJECT DETAIL</span>
+                <span className="text-xs text-primary tracking-widest">PROJECT DETAIL</span>
               </div>
               <button onClick={onClose} className="p-1.5 rounded-sm hover:bg-primary/10 text-muted-foreground hover:text-foreground transition-colors">
                 <X className="w-4 h-4" />
@@ -1956,7 +1940,7 @@ function CacheDetailModal({ open, onClose }: { open: boolean; onClose: () => voi
               <div>
                 <div className="flex flex-wrap gap-2 mb-4">
                   {["COMPUTER ARCHITECTURE", "CACHE DESIGN", "DRAM MODELING", "C++", "MULTICORE SYSTEMS"].map(t => (
-                    <span key={t} className="text-[10px] font-mono px-2 py-0.5 bg-primary/10 border border-primary/20 text-primary rounded-sm">{t}</span>
+                    <span key={t} className="text-[10px] px-2 py-0.5 bg-primary/10 border border-primary/20 text-primary rounded-sm">{t}</span>
                   ))}
                 </div>
                 <h2 className="text-2xl font-bold text-foreground mb-3">Multi-core Cache Partitioning with DRAM-level Memory Modeling</h2>
@@ -1967,7 +1951,7 @@ function CacheDetailModal({ open, onClose }: { open: boolean; onClose: () => voi
 
               {/* Spec table */}
               <div>
-                <p className="font-mono text-xs text-muted-foreground tracking-widest mb-4">// SPECIFICATIONS</p>
+                <p className="text-xs text-muted-foreground tracking-widest mb-4">SPECIFICATIONS</p>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                   {[
                     { label: "L1 CACHE", value: "Private per core" },
@@ -1978,8 +1962,8 @@ function CacheDetailModal({ open, onClose }: { open: boolean; onClose: () => voi
                     { label: "BENCHMARKS", value: "SPEC2006" },
                   ].map(({ label, value }) => (
                     <div key={label} className="bg-background border border-border rounded-sm p-3">
-                      <p className="text-[10px] font-mono text-muted-foreground mb-1">{label}</p>
-                      <p className="text-sm font-bold font-mono text-foreground">{value}</p>
+                      <p className="text-[10px] text-muted-foreground mb-1">{label}</p>
+                      <p className="text-sm font-bold text-foreground">{value}</p>
                     </div>
                   ))}
                 </div>
@@ -1987,7 +1971,7 @@ function CacheDetailModal({ open, onClose }: { open: boolean; onClose: () => voi
 
               {/* Cache Hierarchy */}
               <div>
-                <p className="font-mono text-xs text-muted-foreground tracking-widest mb-3">// CACHE HIERARCHY</p>
+                <p className="text-xs text-muted-foreground tracking-widest mb-3">CACHE HIERARCHY</p>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-3">
                   Each core has a dedicated <span className="text-foreground">private L1 cache</span>, ensuring fast single-core access with no cross-core contention at the first level. The <span className="text-foreground">shared L2</span> is set-associative and serves all cores, making it the first point where inter-application interference can emerge.
                 </p>
@@ -1998,7 +1982,7 @@ function CacheDetailModal({ open, onClose }: { open: boolean; onClose: () => voi
 
               {/* DRAM Model */}
               <div>
-                <p className="font-mono text-xs text-muted-foreground tracking-widest mb-3">// DRAM MODEL</p>
+                <p className="text-xs text-muted-foreground tracking-widest mb-3">DRAM MODEL</p>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-3">
                   The DRAM model implements a <span className="text-foreground">16-bank architecture</span> with a 1024-byte row buffer per bank. Requests are scheduled using a first-ready, first-come-first-served (FR-FCFS) policy, which prioritises row-buffer hits to maximise throughput.
                 </p>
@@ -2009,18 +1993,18 @@ function CacheDetailModal({ open, onClose }: { open: boolean; onClose: () => voi
 
               {/* Cache Partitioning */}
               <div>
-                <p className="font-mono text-xs text-muted-foreground tracking-widest mb-3">// CACHE PARTITIONING</p>
+                <p className="text-xs text-muted-foreground tracking-widest mb-3">CACHE PARTITIONING</p>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-3">
                   Partitioning experiments compared a baseline shared-cache configuration against static way-partitioned and dynamic priority-based schemes. The shared baseline showed significant L2 conflict misses when running mixed workloads, while static partitioning eliminated cross-application evictions entirely.
                 </p>
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  Results showed up to a <span className="text-foreground font-mono">30% reduction in average memory access time</span> with partitioning enabled, driven primarily by improved L2 hit rates and reduced DRAM row-buffer conflicts downstream.
+                  Results showed up to a <span className="text-foreground">30% reduction in average memory access time</span> with partitioning enabled, driven primarily by improved L2 hit rates and reduced DRAM row-buffer conflicts downstream.
                 </p>
               </div>
 
               {/* Key Finding */}
               <div>
-                <p className="font-mono text-xs text-muted-foreground tracking-widest mb-3">// KEY FINDING</p>
+                <p className="text-xs text-muted-foreground tracking-widest mb-3">KEY FINDING</p>
                 <blockquote className="border-l-2 border-primary pl-4 py-1 bg-primary/5 rounded-r-sm">
                   <p className="text-sm text-muted-foreground leading-relaxed italic">
                     "The most revealing result came from comparing DRAM behavior in isolated vs. mixed runs. When two applications share DRAM banks, row buffer hit rates drop significantly; not because either application's memory access pattern changed, but because they thrash each other's open rows. This kind of interference is invisible at the cache level and only becomes measurable when modeling the full memory hierarchy end to end."
@@ -2030,7 +2014,7 @@ function CacheDetailModal({ open, onClose }: { open: boolean; onClose: () => voi
 
               {/* Tools */}
               <div>
-                <p className="font-mono text-xs text-muted-foreground tracking-widest mb-3">// TOOLS</p>
+                <p className="text-xs text-muted-foreground tracking-widest mb-3">TOOLS</p>
                 <div className="flex flex-col gap-2">
                   {[
                     { name: "C++", role: "Full Simulator" },
@@ -2038,7 +2022,7 @@ function CacheDetailModal({ open, onClose }: { open: boolean; onClose: () => voi
                     { name: "MAKEFILE", role: "Build System" },
                   ].map(({ name, role }) => (
                     <div key={name} className="flex items-center gap-3 p-3 bg-background border border-border rounded-sm">
-                      <span className="font-mono text-xs text-primary font-bold">{name}</span>
+                      <span className="text-xs text-primary font-bold">{name}</span>
                       <span className="text-muted-foreground text-xs">:</span>
                       <span className="text-xs text-muted-foreground">{role}</span>
                     </div>
@@ -2052,7 +2036,7 @@ function CacheDetailModal({ open, onClose }: { open: boolean; onClose: () => voi
                   href="https://github.com/suryaa2902/Cache-Partitioning-for-Multi-Level-System"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-mono font-semibold bg-primary accent-solid text-primary-foreground hover:bg-primary/85 transition-colors rounded-sm px-4 py-2"
+                  className="inline-flex items-center gap-2 text-sm font-semibold bg-primary accent-solid text-primary-foreground hover:bg-primary/85 transition-colors rounded-sm px-4 py-2"
                 >
                   <Github className="w-4 h-4" />
                   VIEW SOURCE: github.com/suryaa2902/Cache-Partitioning-for-Multi-Level-System
@@ -2104,7 +2088,7 @@ function PipelineDetailModal({ open, onClose }: { open: boolean; onClose: () => 
             <div className="flex items-center justify-between px-6 py-4 border-b border-border shrink-0">
               <div className="flex items-center gap-3">
                 <span className="w-2 h-2 rounded-full bg-primary accent-solid" />
-                <span className="font-mono text-xs text-primary tracking-widest">PROJECT DETAIL</span>
+                <span className="text-xs text-primary tracking-widest">PROJECT DETAIL</span>
               </div>
               <button onClick={onClose} className="p-1.5 rounded-sm hover:bg-primary/10 text-muted-foreground hover:text-foreground transition-colors">
                 <X className="w-4 h-4" />
@@ -2118,7 +2102,7 @@ function PipelineDetailModal({ open, onClose }: { open: boolean; onClose: () => 
               <div>
                 <div className="flex flex-wrap gap-2 mb-4">
                   {["COMPUTER ARCHITECTURE", "VERILOG", "BRANCH PREDICTION", "OUT-OF-ORDER EXECUTION", "C++"].map(t => (
-                    <span key={t} className="text-[10px] font-mono px-2 py-0.5 bg-primary/10 border border-primary/20 text-primary rounded-sm">{t}</span>
+                    <span key={t} className="text-[10px] px-2 py-0.5 bg-primary/10 border border-primary/20 text-primary rounded-sm">{t}</span>
                   ))}
                 </div>
                 <h2 className="text-2xl font-bold text-foreground mb-3">Superscalar Pipeline with Branch Prediction and Data Forwarding</h2>
@@ -2129,7 +2113,7 @@ function PipelineDetailModal({ open, onClose }: { open: boolean; onClose: () => 
 
               {/* Spec table */}
               <div>
-                <p className="font-mono text-xs text-muted-foreground tracking-widest mb-4">// SPECIFICATIONS</p>
+                <p className="text-xs text-muted-foreground tracking-widest mb-4">SPECIFICATIONS</p>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                   {[
                     { label: "N WIDE", value: "N = 1, 2" },
@@ -2140,8 +2124,8 @@ function PipelineDetailModal({ open, onClose }: { open: boolean; onClose: () => 
                     { label: "BENCHMARKS", value: "SPEC2006" },
                   ].map(({ label, value }) => (
                     <div key={label} className="bg-background border border-border rounded-sm p-3">
-                      <p className="text-[10px] font-mono text-muted-foreground mb-1">{label}</p>
-                      <p className="text-sm font-bold font-mono text-foreground">{value}</p>
+                      <p className="text-[10px] text-muted-foreground mb-1">{label}</p>
+                      <p className="text-sm font-bold text-foreground">{value}</p>
                     </div>
                   ))}
                 </div>
@@ -2149,7 +2133,7 @@ function PipelineDetailModal({ open, onClose }: { open: boolean; onClose: () => 
 
               {/* Frontend */}
               <div>
-                <p className="font-mono text-xs text-muted-foreground tracking-widest mb-3">// FRONTEND: FETCH AND DECODE</p>
+                <p className="text-xs text-muted-foreground tracking-widest mb-3">FRONTEND: FETCH AND DECODE</p>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-3">
                   The frontend fetches up to N instructions per cycle using a <span className="text-foreground">2-bit saturating counter branch predictor</span> paired with a Branch Target Buffer (BTB) for next-PC prediction. The BTB is indexed by the lower PC bits and holds the predicted target address for taken branches.
                 </p>
@@ -2160,7 +2144,7 @@ function PipelineDetailModal({ open, onClose }: { open: boolean; onClose: () => 
 
               {/* Hazard / Reservation Station */}
               <div>
-                <p className="font-mono text-xs text-muted-foreground tracking-widest mb-3">// HAZARD: RESERVATION STATION</p>
+                <p className="text-xs text-muted-foreground tracking-widest mb-3">HAZARD: RESERVATION STATION</p>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-3">
                   The reservation station holds in-flight instructions waiting on operands, dispatching them to execution units as soon as both source operands become available. Entries are allocated at dispatch and freed on issue. An age-based priority scheme ensures forward progress and avoids starvation.
                 </p>
@@ -2171,7 +2155,7 @@ function PipelineDetailModal({ open, onClose }: { open: boolean; onClose: () => 
 
               {/* Backend */}
               <div>
-                <p className="font-mono text-xs text-muted-foreground tracking-widest mb-3">// BACKEND AND DISPATCH: REGISTER RENAMING</p>
+                <p className="text-xs text-muted-foreground tracking-widest mb-3">BACKEND AND DISPATCH: REGISTER RENAMING</p>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-3">
                   A <span className="text-foreground">Register Alias Table (RAT)</span> maps architectural registers to physical registers, maintaining separate speculative and architectural state. The free list manager tracks available physical registers and reclaims them on commit or flush.
                 </p>
@@ -2182,7 +2166,7 @@ function PipelineDetailModal({ open, onClose }: { open: boolean; onClose: () => 
 
               {/* Commit / ROB */}
               <div>
-                <p className="font-mono text-xs text-muted-foreground tracking-widest mb-3">// COMMIT: REORDER BUFFER</p>
+                <p className="text-xs text-muted-foreground tracking-widest mb-3">COMMIT: REORDER BUFFER</p>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-3">
                   The <span className="text-foreground">Reorder Buffer (ROB)</span> allows out-of-order execution while maintaining precise in-order commit. Instructions enter the ROB at dispatch and retire only when they reach the head and have completed execution, ensuring precise exception handling.
                 </p>
@@ -2193,7 +2177,7 @@ function PipelineDetailModal({ open, onClose }: { open: boolean; onClose: () => 
 
               {/* Key finding */}
               <div>
-                <p className="font-mono text-xs text-muted-foreground tracking-widest mb-3">// KEY FINDING</p>
+                <p className="text-xs text-muted-foreground tracking-widest mb-3">KEY FINDING</p>
                 <blockquote className="border-l-2 border-primary pl-4 py-1 bg-primary/5 rounded-r-sm">
                   <p className="text-sm text-muted-foreground leading-relaxed italic">
                     "The most instructive result from the simulator was comparing forwarding off versus forwarding on at N=2. The cycle count difference was substantial, but the more revealing finding was where forwarding could not help: load instructions whose results are not available until the Memory stage still impose a one-cycle stall on any dependent instruction in the Execute slot, regardless of how wide the forwarding network is. The hazard is not a design flaw but a physical constraint."
@@ -2203,7 +2187,7 @@ function PipelineDetailModal({ open, onClose }: { open: boolean; onClose: () => 
 
               {/* Tools */}
               <div>
-                <p className="font-mono text-xs text-muted-foreground tracking-widest mb-3">// TOOLS</p>
+                <p className="text-xs text-muted-foreground tracking-widest mb-3">TOOLS</p>
                 <div className="flex flex-col gap-2">
                   {[
                     { name: "C++", role: "Behavioral Simulator" },
@@ -2212,7 +2196,7 @@ function PipelineDetailModal({ open, onClose }: { open: boolean; onClose: () => 
                     { name: "VPI", role: "Waveform Traces" },
                   ].map(({ name, role }) => (
                     <div key={name} className="flex items-center gap-3 p-3 bg-background border border-border rounded-sm">
-                      <span className="font-mono text-xs text-primary font-bold">{name}</span>
+                      <span className="text-xs text-primary font-bold">{name}</span>
                       <span className="text-muted-foreground text-xs">:</span>
                       <span className="text-xs text-muted-foreground">{role}</span>
                     </div>
@@ -2226,7 +2210,7 @@ function PipelineDetailModal({ open, onClose }: { open: boolean; onClose: () => 
                   href="https://github.com/suryaa2902/5-Stage-Superscalar-Pipeline"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-mono font-semibold bg-primary accent-solid text-primary-foreground hover:bg-primary/85 transition-colors rounded-sm px-4 py-2"
+                  className="inline-flex items-center gap-2 text-sm font-semibold bg-primary accent-solid text-primary-foreground hover:bg-primary/85 transition-colors rounded-sm px-4 py-2"
                 >
                   <Github className="w-4 h-4" />
                   C++ SIMULATOR: github.com/suryaa2902/5-Stage-Superscalar-Pipeline
@@ -2235,7 +2219,7 @@ function PipelineDetailModal({ open, onClose }: { open: boolean; onClose: () => 
                   href="https://github.com/suryaa2902/Superscalar-Pipeline-in-Verilog"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-mono font-semibold bg-primary accent-solid text-primary-foreground hover:bg-primary/85 transition-colors rounded-sm px-4 py-2"
+                  className="inline-flex items-center gap-2 text-sm font-semibold bg-primary accent-solid text-primary-foreground hover:bg-primary/85 transition-colors rounded-sm px-4 py-2"
                 >
                   <Github className="w-4 h-4" />
                   VERILOG RTL: github.com/suryaa2902/Superscalar-Pipeline-in-Verilog

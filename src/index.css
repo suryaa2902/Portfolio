@@ -230,51 +230,6 @@
   }
 }
 
-/* Brand accent: red-orange to yellow gradient used in place of the flat orange */
-:root {
-  --brand-gradient: linear-gradient(90deg, #F59E0B 0%, #FACC15 55%, #FEF08A 100%);
-  --brand-gradient-diag: linear-gradient(135deg, #F59E0B 0%, #FACC15 50%, #FEF08A 100%);
-}
-
-/* Accent text. Elements that also carry a background tint keep the flat colour,
-   because clipping the background to the text would erase the tint. */
-.text-primary:not([class*="bg-"]):not(svg):not(.accent-solid),
-.hover\:text-primary:not([class*="bg-"]):not(svg):not(.accent-solid):hover,
-.group:hover .group-hover\:text-primary:not([class*="bg-"]):not(svg):not(.accent-solid) {
-  background-image: var(--brand-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* Icons can't take a gradient fill, so they stay the solid accent */
-.text-primary:not([class*="bg-"]):not(.accent-solid) svg,
-.hover\:text-primary:not([class*="bg-"]):hover svg,
-.group:hover .group-hover\:text-primary:not([class*="bg-"]) svg,
-svg.text-primary,
-svg.hover\:text-primary:hover,
-.group:hover svg.group-hover\:text-primary {
-  color: hsl(var(--primary));
-  background-image: none;
-}
-
-/* Solid accent buttons and bars */
-.bg-primary:not(.accent-solid),
-.group:hover .group-hover\:bg-primary {
-  background-image: var(--brand-gradient-diag);
-}
 .hover\:bg-primary\/90:hover {
   filter: brightness(1.08);
-}
-
-/* Size block-level accent text to its words so the whole gradient shows */
-p.text-primary:not([class*="bg-"]),
-:is(h1, h2, h3, h4, h5, h6).text-primary:not([class*="bg-"]) {
-  width: fit-content;
-}
-
-/* Keep fitted accent text centred inside centred blocks */
-.text-center p.text-primary:not([class*="bg-"]),
-.text-center :is(h1, h2, h3, h4, h5, h6).text-primary:not([class*="bg-"]) {
-  margin-inline: auto;
 }

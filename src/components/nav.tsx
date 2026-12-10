@@ -8,13 +8,13 @@ export function Nav({ onContactClick }: { onContactClick?: () => void }) {
   const [scrolled, setScrolled] = useState(false);
 
   const navLinks = [
-    { id: "about", label: "// ABOUT" },
-    { id: "experience", label: "// EXPERIENCE" },
-    { id: "talks", label: "// TALKS" },
-    { id: "education", label: "// EDUCATION" },
-    { id: "projects", label: "// PROJECTS" },
-    { id: "skills", label: "// SKILLS" },
-    { id: "contact", label: "// CONTACT" },
+    { id: "about", label: "ABOUT" },
+    { id: "experience", label: "EXPERIENCE" },
+    { id: "talks", label: "TALKS" },
+    { id: "education", label: "EDUCATION" },
+    { id: "projects", label: "PROJECTS" },
+    { id: "skills", label: "SKILLS" },
+    { id: "contact", label: "CONTACT" },
   ];
 
   useEffect(() => {
@@ -60,7 +60,7 @@ export function Nav({ onContactClick }: { onContactClick?: () => void }) {
       <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
         <div className="flex items-center gap-5">
           <img src="/logo.svg" alt="Suryaa Senthilkumar Shanthi logo" className="w-9 h-9 opacity-90 hover:opacity-100 transition-opacity" />
-          <a href="mailto:suryaa29ss@gmail.com" className="hidden sm:block font-mono text-xs text-muted-foreground hover:text-primary transition-colors">suryaa29ss@gmail.com</a>
+          <a href="mailto:suryaa29ss@gmail.com" className="hidden sm:block text-xs text-muted-foreground hover:text-primary transition-colors">suryaa29ss@gmail.com</a>
         </div>
         
         <nav className="hidden md:flex gap-8">
@@ -74,7 +74,7 @@ export function Nav({ onContactClick }: { onContactClick?: () => void }) {
                   scrollTo(link.id);
                 }
               }}
-              className={`font-mono text-xs font-semibold tracking-wider transition-colors ${activeSection === link.id ? 'text-primary' : 'text-muted-foreground hover:text-foreground'}`}
+              className={`text-xs font-semibold tracking-wider transition-colors ${activeSection === link.id ? 'text-primary' : 'text-muted-foreground hover:text-foreground'}`}
             >
               {link.label}
             </button>
