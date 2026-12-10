@@ -54,7 +54,7 @@ export function Home() {
             </h2>
             <div className="font-sans w-fit max-w-full mb-8 space-y-1.5">
               <p className="text-base md:text-lg font-semibold text-foreground/85 text-balance">
-                Sensor Fusion <span className="text-primary">·</span> Autonomous Navigation <span className="text-primary">·</span> Reliable Embedded Systems
+                Sensor Fusion <span className="text-primary">·</span> Autonomous Navigation <span className="text-primary">·</span> Localization &amp; Mapping
               </p>
               <p className="w-0 min-w-full text-base md:text-lg font-light italic text-muted-foreground">
                 Building robots that know where they are, get where they're going, and trust their own data.
