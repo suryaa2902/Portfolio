@@ -1,10 +1,8 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Nav } from "@/components/nav";
+import { Hero } from "@/components/hero";
 import { Mail, Phone, Download, ExternalLink, Briefcase, Layers, GraduationCap, Code, Cpu, Activity, Bot, Terminal, Github, Linkedin, X, ImageIcon, Users } from "lucide-react";
-
-// Replace public/profile.jpg with your own photo to change this image.
-const avatarImage = "/profile.jpg";
 
 // Project filter categories, in the same order as the cards in the Projects section
 const projectFilters = ["All", "Computer Architecture", "Chip Design", "Embedded & Software"];
@@ -27,58 +25,10 @@ export function Home() {
       
       <Nav />
 
-      <main className="relative z-10 container mx-auto px-6 md:px-12 pt-32 pb-24">
-        {/* Hero Section */}
-        <section id="home" className="min-h-[85vh] flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-12 sm:gap-8 pb-20">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="max-w-3xl flex-1 min-w-0"
-          >
-            {/* Both lines spread to the wider one's width; last name is 1/3 the height of the first */}
-            <h1 className="inline-block mb-8 text-foreground">
-              <span className="sr-only">Suryaa Senthilkumar Shanthi</span>
-              <span aria-hidden="true" className="flex justify-between text-7xl md:text-8xl lg:text-9xl font-bold leading-none uppercase">
-                {"Suryaa".split("").map((ch, i) => <span key={i}>{ch}</span>)}
-              </span>
-              <span aria-hidden="true" className="flex justify-between mt-2 md:mt-3 text-[24px] md:text-[32px] lg:text-[42px] font-semibold leading-none uppercase text-foreground/70">
-                {"Senthilkumar Shanthi".split("").map((ch, i) =>
-                  ch === " " ? <span key={i} className="w-[0.35em]" /> : <span key={i}>{ch}</span>
-                )}
-              </span>
-            </h1>
+      <main className="relative z-10">
+        <Hero onResume={() => setCvOpen(true)} />
 
-            <h2 className="font-sans font-light text-3xl md:text-4xl text-foreground/90 mb-3">
-              Robotics Engineer
-            </h2>
-            <div className="font-sans w-fit max-w-full mb-8 space-y-1.5">
-              <p className="text-base md:text-lg font-semibold text-foreground/85 text-balance">
-                Sensor Fusion <span className="text-primary">·</span> Autonomous Navigation <span className="text-primary">·</span> Localization &amp; Mapping
-              </p>
-              <p className="w-0 min-w-full text-base md:text-lg font-light italic text-muted-foreground">
-                Building robots that know where they are, get where they're going, and trust their own data.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-3 mb-10">
-              <button onClick={() => setCvOpen(true)} className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-border bg-card/40 text-foreground font-sans font-semibold hover:border-primary/60 hover:text-primary transition-colors cursor-pointer">
-                <Download className="w-4 h-4" /> Resume (PDF)
-              </button>
-              <button onClick={() => { const el = document.getElementById("contact"); if (el) window.scrollTo({ top: el.offsetTop - 80, behavior: "smooth" }); }} className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-primary-foreground font-sans font-semibold hover:bg-primary/90 transition-colors cursor-pointer">
-                Get in touch <ChevronRightIcon className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="font-sans text-lg md:text-xl space-y-2">
-              <p className="text-foreground/90">M.S. Electrical and Computer Engineering<span className="font-light text-muted-foreground">, Georgia Tech, USA</span></p>
-              <p className="text-foreground/90">B.Tech. Electronics and Communication Engineering<span className="font-light text-muted-foreground">, SRMIST, India</span></p>
-            </div>
-          </motion.div>
-
-          <HeroPhoto />
-        </section>
-
+        <div className="container mx-auto px-6 md:px-12 pb-24">
         {/* About Section */}
         <section id="about" className="py-24 border-t border-border">
           <div>
@@ -537,6 +487,7 @@ export function Home() {
           </div>
         </section>
 
+        </div>
       </main>
       
       <footer className="border-t border-border bg-card mt-0 relative z-10">
@@ -584,74 +535,6 @@ export function Home() {
       <CacheDetailModal open={cacheDetailOpen} onClose={() => setCacheDetailOpen(false)} />
       <PipelineDetailModal open={pipelineDetailOpen} onClose={() => setPipelineDetailOpen(false)} />
     </div>
-  );
-}
-
-// Round profile photo with contact links arranged on an arc around its left side
-const heroLinks = [
-  { label: "Call", href: "tel:+14708833236", icon: Phone, external: false },
-  { label: "Email", href: "mailto:suryaa29ss@gmail.com", icon: Mail, external: false },
-  { label: "LinkedIn", href: "https://linkedin.com/in/suryaa29ss", icon: Linkedin, external: true },
-  { label: "GitHub", href: "https://github.com/suryaa2902", icon: Github, external: true },
-];
-
-function HeroPhoto() {
-  // Angles in degrees around the photo centre (180 = directly left, 90 = straight down)
-  const angles = [184, 160, 136, 112];
-  const iconClass =
-    "flex items-center justify-center rounded-full bg-card/80 border border-border text-muted-foreground hover:text-primary hover:border-primary/60 hover:shadow-[0_0_18px_rgba(250,204,21,0.25)] transition-all backdrop-blur-sm";
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.95 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.8, ease: "easeOut", delay: 0.15 }}
-      className="flex flex-col items-center sm:pl-[7vw] shrink-0"
-    >
-      <div className="relative w-56 h-56 sm:w-[27vw] sm:h-[27vw] sm:max-w-[520px] sm:max-h-[520px] shrink-0">
-        <div className="absolute -inset-1.5 rounded-full bg-primary opacity-80" />
-        <img
-          src={avatarImage}
-          alt="Suryaa Senthilkumar Shanthi"
-          className="relative w-full h-full rounded-full object-cover object-[50%_34%] border-4 border-background"
-        />
-
-        {/* Arc of icons: desktop only */}
-        {heroLinks.map(({ label, href, icon: Icon, external }, i) => {
-          const rad = (angles[i] * Math.PI) / 180;
-          const r = 66.7; // % of the photo's radius, measured from its centre
-          return (
-            <a
-              key={label}
-              href={href}
-              aria-label={label}
-              title={label}
-              {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className={`${iconClass} absolute hidden sm:flex w-[13%] h-[13%] min-w-10 min-h-10 -translate-x-1/2 -translate-y-1/2`}
-              style={{ left: `${50 + r * Math.cos(rad)}%`, top: `${50 + r * Math.sin(rad)}%` }}
-            >
-              <Icon className="w-[38%] h-[38%] min-w-4 min-h-4" />
-            </a>
-          );
-        })}
-      </div>
-
-      {/* Row of icons under the photo on smaller screens */}
-      <div className="flex gap-4 mt-6 sm:hidden">
-        {heroLinks.map(({ label, href, icon: Icon, external }) => (
-          <a
-            key={label}
-            href={href}
-            aria-label={label}
-            title={label}
-            {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            className={`${iconClass} w-12 h-12`}
-          >
-            <Icon className="w-5 h-5" />
-          </a>
-        ))}
-      </div>
-    </motion.div>
   );
 }
 
