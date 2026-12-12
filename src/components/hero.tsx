@@ -54,14 +54,12 @@ export function Hero({ onResume }: { onResume: () => void }) {
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="relative container mx-auto px-6 md:px-12 pt-6 pb-20 lg:pt-10 lg:pb-44 lg:min-h-[calc(100svh-85px)] lg:flex lg:flex-col lg:justify-center lg:items-start lg:pointer-events-none"
         >
-          <h1 data-keepout className="mb-7 text-foreground w-fit uppercase leading-none">
+          {/* Both lines share the same left and right edges. The second line's size and the small
+              negative margins (in em) come from the font's own letter widths, so they scale together. */}
+          <h1 data-keepout className="mb-7 text-foreground w-fit uppercase leading-none whitespace-nowrap text-[clamp(4.5rem,21vw,9rem)] lg:text-[clamp(6rem,min(10.4vw,17svh),10rem)]">
             <span className="sr-only">Suryaa Senthilkumar Shanthi</span>
-            <span aria-hidden="true" className="block font-bold tracking-[-0.02em] text-[clamp(4.5rem,21vw,9rem)] lg:text-[clamp(6rem,min(10.4vw,17svh),10rem)] leading-[0.95]">
-              Suryaa
-            </span>
-            <span aria-hidden="true" className="block mt-2 font-semibold text-foreground/70 text-[clamp(1.35rem,6.3vw,2.7rem)] lg:text-[clamp(1.8rem,min(3.05vw,5svh),2.95rem)]">
-              Senthilkumar Shanthi
-            </span>
+            <span aria-hidden="true" className="block font-bold tracking-[-0.02em] leading-[0.95] ml-[-0.034em]">Suryaa</span>
+            <span aria-hidden="true" className="block mt-[0.2em] font-semibold tracking-[-0.02em] text-foreground/70 text-[0.3193em] ml-[-0.0375em]">Senthilkumar Shanthi</span>
           </h1>
 
           <h2 data-keepout className="font-sans font-light text-3xl md:text-4xl text-foreground/90 mb-3">Robotics Engineer</h2>
